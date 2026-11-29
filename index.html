@@ -2,36 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>University EHS Platform</title>
 
 <style>
-  .login-panel {
-  max-width: 500px;
-}
-
-.login-message {
-  color: #c62828;
-  margin-top: 15px;
-  font-weight: bold;
-}
-  .assistant-answer {
-  margin-top: 20px;
-  padding: 18px;
-  background: #eef8f8;
-  border-left: 4px solid #087f8c;
-  border-radius: 8px;
-  color: #35556b;
-  line-height: 1.7;
-}
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f3f6f8;color:#17324d}
-header{background:#123b5d;color:#fff;padding:20px 30px;display:flex;justify-content:space-between;align-items:center}
+header{background:#123b5d;color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center}
 header h1{margin:0;font-size:22px}
 header p{margin:5px 0 0;color:#c9e6eb;font-size:13px}
 .profile{background:#1c587d;padding:9px 14px;border-radius:20px;font-size:13px}
 .layout{display:flex;min-height:calc(100vh - 80px)}
-aside{width:230px;background:#fff;padding:24px 15px;border-right:1px solid #dce5e9}
+aside{width:230px;background:white;padding:24px 15px;border-right:1px solid #dce5e9}
 aside h3{font-size:12px;color:#78909c;margin:0 12px 12px;text-transform:uppercase}
 nav a{display:block;text-decoration:none;color:#35556b;padding:12px;border-radius:7px;margin-bottom:5px;font-size:14px}
 nav a:hover,nav a.active{background:#e2f2f3;color:#087f8c;font-weight:bold}
@@ -39,10 +21,9 @@ main{flex:1;padding:30px;max-width:1500px}
 .welcome{margin-bottom:24px}
 .welcome h2{font-size:28px;margin:0 0 8px}
 .welcome p{color:#607d8b}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
-.card,.panel{background:#fff;border-radius:12px;padding:21px;box-shadow:0 3px 12px #193c5012}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px}
+.card,.panel{background:white;border-radius:12px;padding:21px;box-shadow:0 3px 12px #193c5012}
 .card{border-left:5px solid #18a2a8}
-.card.blue{border-color:#2474b5}
 .card.warning{border-color:#f59e0b}
 .card.danger{border-color:#dc3545}
 .card-label{color:#78909c;font-size:13px;margin-bottom:10px}
@@ -51,8 +32,8 @@ main{flex:1;padding:30px;max-width:1500px}
 .content-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}
 .panel h3{margin:0 0 18px}
 .map{height:260px;border-radius:10px;background:#d9e8e5;position:relative;overflow:hidden}
-.building{position:absolute;background:#fff;border:2px solid #54818b;border-radius:5px;padding:14px;font-size:12px;color:#23485c;box-shadow:0 2px 7px #0002;cursor:pointer;transition:.2s}
-.building:hover{transform:scale(1.04);box-shadow:0 5px 15px #0004}
+.building{position:absolute;background:white;border:2px solid #54818b;border-radius:5px;padding:14px;font-size:12px;color:#23485c;box-shadow:0 2px 7px #0002;cursor:pointer}
+.building:hover{transform:scale(1.04)}
 .building.one{left:12%;top:20%;width:150px}
 .building.two{right:13%;top:18%;width:165px}
 .building.three{left:30%;bottom:14%;width:180px}
@@ -60,114 +41,33 @@ main{flex:1;padding:30px;max-width:1500px}
 .green{background:#22a06b}
 .orange{background:#f59e0b}
 .red{background:#dc3545}
-.map-legend{margin-top:14px;display:flex;gap:16px;font-size:12px;color:#607d8b}.lab-filters {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 22px;
-}
-
-.lab-filters input,
-.lab-filters select {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid #d5e0e5;
-  border-radius: 7px;
-  background: #fff;
-  color: #35556b;
-  font-size: 13px;
-}
-
-.lab-filters input:focus,
-.lab-filters select:focus {
-  outline: 2px solid #9edadd;
-  border-color: #087f8c;
-}
-
-@media(max-width:900px) {
-  .lab-filters {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width:600px) {
-  .lab-filters {
-    grid-template-columns: 1fr;
-  }
-}
-.lab-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #edf1f2;cursor:pointer}
-.lab-row:hover{background:#eef8f8;padding-left:10px;padding-right:10px;border-radius:8px}
+.map-legend{margin-top:14px;display:flex;gap:16px;font-size:12px;color:#607d8b}
+.lab-row,.incident-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #edf1f2;cursor:pointer}
+.lab-row:hover,.incident-row:hover{background:#eef8f8;border-radius:8px;padding-left:10px;padding-right:10px}
 .lab-name{font-weight:bold;font-size:14px}
-.lab-location{color:#78909c;font-size:12px;margin-top:5px}
-.occupancy{text-align:right;font-size:13px}
+.lab-location,.incident-row p{color:#78909c;font-size:12px;margin-top:5px}
 .status{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:12px;font-size:11px}
 .normal{background:#e4f6ed;color:#177245}
 .attention{background:#fff1d6;color:#9a5b00}
-.panel button{background:#087f8c;color:#fff;border:0;border-radius:6px;padding:10px 14px;margin:5px;cursor:pointer}
+.panel button{background:#087f8c;color:white;border:0;border-radius:6px;padding:10px 14px;margin:5px;cursor:pointer}
 .panel button:hover{background:#065f68}
+.panel label{display:block;margin-top:15px;margin-bottom:6px;color:#35556b;font-size:13px;font-weight:bold}
+.panel input,.panel select,.panel textarea{width:100%;padding:11px;border:1px solid #d5e0e5;border-radius:7px;color:#35556b}
+.panel textarea{min-height:75px;resize:vertical}
+.lab-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:22px}
+.incident-panel{margin-top:22px}
+.incident-row p{margin-bottom:0}
 .modal-overlay{display:none;position:fixed;inset:0;background:#0c2a3daa;justify-content:center;align-items:center;z-index:10;padding:20px}
-.modal{background:#fff;width:min(600px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:28px;position:relative}
+.modal{background:white;width:min(600px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:28px;position:relative}
 .modal-close{position:absolute;right:16px;top:10px;border:0;background:transparent;font-size:25px;color:#607d8b;cursor:pointer}
 .modal h2{color:#123b5d;margin:0 0 8px}
 .modal-subtitle{color:#78909c;margin-bottom:18px}
 .detail-section{margin-top:16px}
 .detail-section h4{color:#087f8c;margin:0 0 6px}
 .detail-section p{color:#455a64;line-height:1.6;margin:0}
-
-@media(max-width:900px){
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .content-grid{grid-template-columns:1fr}
-}
-
-@media(max-width:600px){
-  header{padding:18px}
-  .profile{display:none}
-  .layout{display:block}
-  aside{width:100%;padding:12px}
-  nav{display:flex;overflow-x:auto}
-  nav a{white-space:nowrap;margin-right:5px}
-  main{padding:18px}
-  .cards{grid-template-columns:1fr}
-}
-  .panel label {
-  display: block;
-  margin-top: 15px;
-  margin-bottom: 6px;
-  color: #35556b;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.panel input,
-.panel select,
-.panel textarea {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #d5e0e5;
-  border-radius: 7px;
-  font-size: 13px;
-  color: #35556b;
-  background: white;
-}
-
-.panel textarea {
-  min-height: 75px;
-  resize: vertical;
-}
-
-.admin-buttons {
-  margin-top: 22px;
-}
-
-.secondary-button {
-  background: #607d8b !important;
-}
-
-#adminMessage {
-  color: #177245;
-  margin-top: 15px;
-  font-weight: bold;
-}
+.assistant-answer{margin-top:20px;padding:18px;background:#eef8f8;border-left:4px solid #087f8c;border-radius:8px;color:#35556b;line-height:1.7}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:600px){header{padding:18px}.profile{display:none}.layout{display:block}aside{width:100%;padding:12px}nav{display:flex;overflow-x:auto}nav a{white-space:nowrap;margin-right:5px}main{padding:18px}.cards{grid-template-columns:1fr}.lab-filters{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -178,14 +78,12 @@ main{flex:1;padding:30px;max-width:1500px}
     <h1>University EHS Platform</h1>
     <p>Safety Intelligence and Emergency Readiness</p>
   </div>
-  <div class="profile">Prototype Dashboard</div>
+  <div class="profile">EHS Platform</div>
 </header>
 
 <div class="layout">
-
 <aside>
   <h3>Navigation</h3>
-
   <nav>
     <a href="#" class="active" data-section="Dashboard">Dashboard</a>
     <a href="#" data-section="Digital Twin Map">Digital Twin Map</a>
@@ -198,20 +96,13 @@ main{flex:1;padding:30px;max-width:1500px}
 </aside>
 
 <main id="main"></main>
-
 </div>
 
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <button class="modal-close" id="closeModal">×</button>
-
     <h2 id="mName"></h2>
     <div class="modal-subtitle" id="mLocation"></div>
-
-    <div class="detail-section">
-      <h4>Occupancy</h4>
-      <p id="mOccupancy"></p>
-    </div>
 
     <div class="detail-section">
       <h4>Main Hazards</h4>
@@ -232,123 +123,150 @@ main{flex:1;padding:30px;max-width:1500px}
       <h4>Responsible Contact</h4>
       <p id="mContact"></p>
     </div>
+
+    <div class="detail-section">
+      <h4>Related Incidents</h4>
+      <p id="mIncidents"></p>
+    </div>
   </div>
 </div>
 
 <script>
 let labs = {
   "Chemistry Lab 204": {
-    department: "Chemistry Department",
-    location: "Science Building",
-    occupancy: "8 / 30 people",
-    status: "Normal",
-    hazards: "Chemical substances, compressed gases, hot equipment",
-    ppe: "Safety glasses, laboratory coat, closed shoes, suitable gloves",
-    equipment: "Emergency shower, eyewash station, fire extinguisher",
-    contact: "Chemical Safety Specialist"
+    department:"Chemistry Department",
+    location:"Science Building",
+    status:"Normal",
+    hazards:"Chemical substances, compressed gases, hot equipment",
+    ppe:"Safety glasses, laboratory coat, closed shoes, suitable gloves",
+    equipment:"Emergency shower, eyewash station, fire extinguisher",
+    contact:"Chemical Safety Specialist"
   },
 
   "Biology Lab 105": {
-    department: "Biology Department",
-    location: "Science Building",
-    occupancy: "21 / 20 people",
-    status: "Over capacity",
-    hazards: "Biological materials, sharps, laboratory chemicals",
-    ppe: "Laboratory coat, gloves, safety glasses",
-    equipment: "Eyewash station, biological spill kit, fire extinguisher",
-    contact: "Biosafety Specialist"
+    department:"Biology Department",
+    location:"Science Building",
+    status:"Under review",
+    hazards:"Biological materials, sharps, laboratory chemicals",
+    ppe:"Laboratory coat, gloves, safety glasses",
+    equipment:"Eyewash station, biological spill kit, fire extinguisher",
+    contact:"Biosafety Specialist"
   },
 
   "Materials Lab 310": {
-    department: "Materials Engineering Department",
-    location: "Engineering Building",
-    occupancy: "6 / 25 people",
-    status: "Normal",
-    hazards: "Machinery, noise, dust, heated materials",
-    ppe: "Safety glasses, safety shoes, hearing protection",
-    equipment: "First-aid kit, fire extinguisher, emergency stop system",
-    contact: "Laboratory Safety Specialist"
+    department:"Materials Engineering Department",
+    location:"Engineering Building",
+    status:"Normal",
+    hazards:"Machinery, noise, dust, heated materials",
+    ppe:"Safety glasses, safety shoes, hearing protection",
+    equipment:"First-aid kit, fire extinguisher, emergency stop system",
+    contact:"Laboratory Safety Specialist"
   }
 };
 
-let buildings = {
+const incidents = [
+  {
+    id:"INC-001",
+    title:"Minor Chemical Spill",
+    building:"Science Building",
+    department:"Chemistry Department",
+    laboratory:"Chemistry Lab 204",
+    severity:"Medium",
+    status:"Under Review",
+    date:"2026-11-20",
+    description:"Minor chemical spill reported during laboratory activity."
+  },
+  {
+    id:"INC-002",
+    title:"Equipment Damage",
+    building:"Engineering Building",
+    department:"Materials Engineering Department",
+    laboratory:"Materials Lab 310",
+    severity:"Low",
+    status:"Closed",
+    date:"2026-11-18",
+    description:"Laboratory equipment was damaged during operation."
+  }
+];
+
+const buildings = {
   "Science Building": {
-    location: "Main Science Campus",
-    occupancy: "Estimated occupancy: 42 people",
-    status: "Normal",
-    hazards: "Chemical laboratories, biological materials, compressed gases",
-    ppe: "Laboratory coat, safety glasses, closed shoes",
-    equipment: "Fire extinguishers, eyewash stations, emergency showers",
-    contact: "EHS Laboratory Safety Specialist",
-    departments: [
-      "Chemistry Department",
-      "Biology Department"
-    ]
+    location:"Main Science Campus",
+    status:"Normal",
+    hazards:"Chemical laboratories, biological materials, compressed gases",
+    equipment:"Fire extinguishers, eyewash stations, emergency showers",
+    contact:"EHS Laboratory Safety Specialist",
+    departments:["Chemistry Department","Biology Department"]
   },
 
   "Engineering Building": {
-    location: "Engineering Campus",
-    occupancy: "Estimated occupancy: 27 people",
-    status: "Attention required",
-    hazards: "Machinery, noise, dust, hot work, workshops",
-    ppe: "Safety glasses, safety shoes, hearing protection",
-    equipment: "First-aid kits, emergency stops, fire extinguishers",
-    contact: "EHS Occupational Safety Specialist",
-    departments: [
-      "Materials Engineering Department"
-    ]
+    location:"Engineering Campus",
+    status:"Attention Required",
+    hazards:"Machinery, noise, dust, hot work, workshops",
+    equipment:"First-aid kits, emergency stops, fire extinguishers",
+    contact:"EHS Occupational Safety Specialist",
+    departments:["Materials Engineering Department"]
   },
 
   "Research Complex": {
-    location: "Research Campus",
-    occupancy: "Estimated occupancy: 57 people",
-    status: "Normal",
-    hazards: "Research chemicals, specialized equipment, biological materials",
-    ppe: "Activity-specific PPE",
-    equipment: "Spill kits, emergency showers, eyewash stations",
-    contact: "EHS Research Safety Specialist",
-    departments: [
-      "Research and Innovation Department"
-    ]
+    location:"Research Campus",
+    status:"Normal",
+    hazards:"Research chemicals, specialized equipment, biological materials",
+    equipment:"Spill kits, emergency showers, eyewash stations",
+    contact:"EHS Research Safety Specialist",
+    departments:["Research and Innovation Department"]
   }
 };
 
-const main = document.getElementById("main");
-const savedLaboratories =
-  localStorage.getItem("ehsLaboratories");
+const savedLabs = localStorage.getItem("ehsLaboratories");
 
-if (savedLaboratories) {
-  labs = JSON.parse(savedLaboratories);
+if(savedLabs){
+  labs = JSON.parse(savedLabs);
 }
-function dashboard() {
+
+const main = document.getElementById("main");
+
+function setActiveNavigation(section){
+  document.querySelectorAll("nav a").forEach(link => {
+    link.classList.remove("active");
+  });
+
+  const link = document.querySelector(
+    `[data-section="${section}"]`
+  );
+
+  if(link) link.classList.add("active");
+}
+
+function dashboard(){
+  setActiveNavigation("Dashboard");
+
   main.innerHTML = `
     <section class="welcome">
       <h2>EHS Overview</h2>
-      <p>Monitor campus safety information, laboratory occupancy, and emergency readiness.</p>
+      <p>Monitor campus safety information, laboratories, and emergency readiness.</p>
     </section>
 
     <section class="cards">
       <div class="card">
         <div class="card-label">Registered Laboratories</div>
-        <div class="card-number">48</div>
+        <div class="card-number">${Object.keys(labs).length}</div>
         <div class="card-note">Across the university campus</div>
-      </div>
-
-      <div class="card blue">
-        <div class="card-label">Estimated Occupants</div>
-        <div class="card-number">126</div>
-        <div class="card-note">Sample data</div>
       </div>
 
       <div class="card warning">
         <div class="card-label">Laboratories Requiring Attention</div>
-        <div class="card-number">4</div>
+        <div class="card-number">
+          ${Object.values(labs).filter(lab => lab.status !== "Normal").length}
+        </div>
         <div class="card-note">Review recommended</div>
       </div>
 
       <div class="card danger">
-        <div class="card-label">Safety Alerts</div>
-        <div class="card-number">2</div>
+        <div class="card-label">Open Incidents</div>
+        <div class="card-number">
+          ${incidents.filter(i => i.status !== "Closed").length}
+        </div>
         <div class="card-note">Requires EHS review</div>
       </div>
     </section>
@@ -360,7 +278,7 @@ function dashboard() {
       </div>
 
       <div class="panel">
-        <h3>Laboratory Occupancy</h3>
+        <h3>Laboratories</h3>
         ${labRows()}
       </div>
     </section>
@@ -369,9 +287,9 @@ function dashboard() {
   bindInteractions();
 }
 
-function mapHtml() {
+function mapHtml(){
   return `
-    <div class="map" onclick="mapPage()">
+    <div class="map">
       <div class="building one" data-building="Science Building">
         Science Building<br>
         <span class="dot green"></span>12 laboratories
@@ -396,8 +314,8 @@ function mapHtml() {
   `;
 }
 
-function labRows() {
-  return Object.entries(labs).map(([name, lab]) => `
+function labRows(){
+  return Object.entries(labs).map(([name,lab]) => `
     <div class="lab-row" data-lab="${name}">
       <div>
         <div class="lab-name">${name}</div>
@@ -406,61 +324,45 @@ function labRows() {
         </div>
       </div>
 
-      <div class="occupancy">
-        ${lab.occupancy}
-        <div class="status ${lab.status === "Normal" ? "normal" : "attention"}">
-          ${lab.status}
-        </div>
-      </div>
+      <span class="status ${
+        lab.status === "Normal" ? "normal" : "attention"
+      }">
+        ${lab.status}
+      </span>
     </div>
   `).join("");
 }
 
-function laboratories() {
+function laboratories(){
   main.innerHTML = `
     <section class="welcome">
       <h2>Laboratories</h2>
-      <p>Search, filter, and sort university laboratories.</p>
+      <p>Search and filter university laboratories.</p>
     </section>
 
     <section class="panel">
       <div class="lab-filters">
-        <input
-          type="text"
-          id="labSearch"
-          placeholder="Search laboratory..."
-        >
+        <input id="labSearch" placeholder="Search laboratory">
 
         <select id="buildingFilter">
           <option value="">All Buildings</option>
-          <option value="Science Building">Science Building</option>
-          <option value="Engineering Building">Engineering Building</option>
-          <option value="Research Complex">Research Complex</option>
+          <option>Science Building</option>
+          <option>Engineering Building</option>
+          <option>Research Complex</option>
         </select>
 
         <select id="departmentFilter">
           <option value="">All Departments</option>
-          <option value="Chemistry Department">Chemistry Department</option>
-          <option value="Biology Department">Biology Department</option>
-          <option value="Materials Engineering Department">
-            Materials Engineering Department
-          </option>
-          <option value="Research and Innovation Department">
-            Research and Innovation Department
-          </option>
+          <option>Chemistry Department</option>
+          <option>Biology Department</option>
+          <option>Materials Engineering Department</option>
         </select>
 
         <select id="statusFilter">
           <option value="">All Statuses</option>
-          <option value="Normal">Normal</option>
-          <option value="Over capacity">Over capacity</option>
-        </select>
-
-        <select id="sortLabs">
-          <option value="name">Sort: Laboratory Name</option>
-          <option value="occupancy">Sort: Occupancy</option>
-          <option value="building">Sort: Building</option>
-          <option value="department">Sort: Department</option>
+          <option>Normal</option>
+          <option>Under review</option>
+          <option>Closed</option>
         </select>
       </div>
 
@@ -468,651 +370,446 @@ function laboratories() {
     </section>
   `;
 
-  renderLaboratoryResults();
+  renderLaboratories();
 
-  document.getElementById("labSearch").oninput =
-    renderLaboratoryResults;
-
-  document.getElementById("buildingFilter").onchange =
-    renderLaboratoryResults;
-
-  document.getElementById("departmentFilter").onchange =
-    renderLaboratoryResults;
-
-  document.getElementById("statusFilter").onchange =
-    renderLaboratoryResults;
-
-  document.getElementById("sortLabs").onchange =
-    renderLaboratoryResults;
+  document.getElementById("labSearch").oninput = renderLaboratories;
+  document.getElementById("buildingFilter").onchange = renderLaboratories;
+  document.getElementById("departmentFilter").onchange = renderLaboratories;
+  document.getElementById("statusFilter").onchange = renderLaboratories;
 }
 
-function renderLaboratoryResults() {
-  const searchValue =
-    document.getElementById("labSearch").value.toLowerCase();
+function renderLaboratories(){
+  const search = document.getElementById("labSearch").value.toLowerCase();
+  const building = document.getElementById("buildingFilter").value;
+  const department = document.getElementById("departmentFilter").value;
+  const status = document.getElementById("statusFilter").value;
 
-  const buildingValue =
-    document.getElementById("buildingFilter").value;
-
-  const departmentValue =
-    document.getElementById("departmentFilter").value;
-
-  const statusValue =
-    document.getElementById("statusFilter").value;
-
-  const sortValue =
-    document.getElementById("sortLabs").value;
-
-  let results = Object.entries(labs).filter(([name, lab]) => {
-    const matchesSearch =
-      name.toLowerCase().includes(searchValue) ||
-      lab.location.toLowerCase().includes(searchValue) ||
-      lab.department.toLowerCase().includes(searchValue);
-
-    const matchesBuilding =
-      !buildingValue || lab.location === buildingValue;
-
-    const matchesDepartment =
-      !departmentValue || lab.department === departmentValue;
-
-    const matchesStatus =
-      !statusValue || lab.status === statusValue;
-
+  const result = Object.entries(labs).filter(([name,lab]) => {
     return (
-      matchesSearch &&
-      matchesBuilding &&
-      matchesDepartment &&
-      matchesStatus
+      name.toLowerCase().includes(search) &&
+      (!building || lab.location === building) &&
+      (!department || lab.department === department) &&
+      (!status || lab.status === status)
     );
   });
 
-  results.sort(([nameA, labA], [nameB, labB]) => {
-    if (sortValue === "occupancy") {
-      const occupancyA = parseInt(labA.occupancy);
-      const occupancyB = parseInt(labB.occupancy);
-      return occupancyB - occupancyA;
-    }
-
-    if (sortValue === "building") {
-      return labA.location.localeCompare(labB.location);
-    }
-
-    if (sortValue === "department") {
-      return labA.department.localeCompare(labB.department);
-    }
-
-    return nameA.localeCompare(nameB);
-  });
-
-  const resultsContainer =
-    document.getElementById("laboratoryResults");
-
-  if (results.length === 0) {
-    resultsContainer.innerHTML = `
-      <p style="color:#607d8b;margin-top:20px">
-        No laboratories match the selected filters.
-      </p>
-    `;
-    return;
-  }
-
-  resultsContainer.innerHTML = results.map(([name, lab]) => `
-    <div class="lab-row" data-lab="${name}">
-      <div>
-        <div class="lab-name">${name}</div>
-        <div class="lab-location">
-          ${lab.department} • ${lab.location}
-        </div>
-      </div>
-
-      <div class="occupancy">
-        ${lab.occupancy}
-        <div class="status ${
-          lab.status === "Normal" ? "normal" : "attention"
-        }">
-          ${lab.status}
-        </div>
-      </div>
-    </div>
-  `).join("");
+  document.getElementById("laboratoryResults").innerHTML =
+    result.length
+      ? result.map(([name,lab]) => `
+          <div class="lab-row" data-lab="${name}">
+            <div>
+              <div class="lab-name">${name}</div>
+              <div class="lab-location">
+                ${lab.department} • ${lab.location}
+              </div>
+            </div>
+            <span class="status ${
+              lab.status === "Normal" ? "normal" : "attention"
+            }">${lab.status}</span>
+          </div>
+        `).join("")
+      : "<p>No laboratories match the selected filters.</p>";
 
   bindInteractions();
 }
-  function ehsAssistantPage() {
+
+function mapPage(){
+  setActiveNavigation("Digital Twin Map");
+
   main.innerHTML = `
     <section class="welcome">
-      <h2>Controlled EHS Assistant</h2>
-      <p>Ask questions about approved university EHS procedures.</p>
-    </section>
-
-    <section class="panel">
-      <h3>How can I help?</h3>
-
-      <button onclick="showAssistantAnswer('ppe')">
-        What PPE is required?
-      </button>
-
-      <button onclick="showAssistantAnswer('spill')">
-        What should I do after a spill?
-      </button>
-
-      <button onclick="showAssistantAnswer('report')">
-        How do I report a hazard?
-      </button>
-
-      <div id="assistantAnswer" class="assistant-answer">
-        Select a question above to view the answer.
-      </div>
-    </section>
-  `;
-}
-
-function showAssistantAnswer(type) {
-  const answerBox = document.getElementById("assistantAnswer");
-
-  const answers = {
-    ppe: `
-      <strong>Required PPE:</strong><br>
-      Wear the PPE specified for the laboratory activity. This may include
-      safety glasses, a laboratory coat, closed shoes, and suitable gloves.
-      Always follow the laboratory-specific procedure and contact EHS if you
-      are unsure.
-    `,
-
-    spill: `
-      <strong>After a spill:</strong><br>
-      Keep people away from the affected area, alert nearby personnel, and
-      follow the approved spill-response procedure. Contact EHS or emergency
-      response. Do not clean the spill unless you are trained and authorized.
-    `,
-
-    report: `
-      <strong>Reporting a hazard:</strong><br>
-      Record the location, describe the hazard, attach a photograph if
-      appropriate, and submit the report to EHS. If there is an immediate
-      danger, contact emergency response first.
-    `
-  };
-
-  answerBox.innerHTML = answers[type];
-}
-  function simplePage(title, text, body) {
-  main.innerHTML = `
-    <section class="welcome">
-      <h2>${title}</h2>
-      <p>${text}</p>
-    </section>
-
-    <section class="panel">
-      ${body}
-    </section>
-  `;
-}
-function mapPage() {
-  main.innerHTML = `
-    <section class="welcome">
-      <h2>University EHS Digital Twin</h2>
-      <p>Explore buildings, laboratories, hazards, and emergency information.</p>
+      <button onclick="dashboard()">← Back to Dashboard</button>
+      <h2 style="margin-top:20px">University EHS Digital Twin</h2>
+      <p>Explore buildings, laboratories, and incidents.</p>
     </section>
 
     <section class="panel">
       <h3>Campus Safety Map</h3>
       ${mapHtml()}
     </section>
+
+    <section class="panel incident-panel">
+      <h3>Incidents Across the Campus</h3>
+
+      ${incidents.map(incident => `
+        <div class="incident-row"
+             onclick="showIncident('${incident.id}')">
+          <div>
+            <strong>${incident.id} — ${incident.title}</strong>
+            <p>
+              ${incident.building} •
+              ${incident.department} •
+              ${incident.laboratory}
+            </p>
+          </div>
+
+          <span class="status ${
+            incident.status === "Closed" ? "normal" : "attention"
+          }">
+            ${incident.status}
+          </span>
+        </div>
+      `).join("")}
+    </section>
   `;
 
   bindInteractions();
 }
-function adminLogin() {
-  main.innerHTML = `
-    <section class="welcome">
-      <h2>Restricted Administration</h2>
-      <p>Only approved EHS personnel may access this section.</p>
-    </section>
 
-    <section class="panel login-panel">
-      <h3>Approved Personnel Login</h3>
+function showIncident(id){
+  const incident = incidents.find(item => item.id === id);
 
-      <label>Username</label>
-      <input id="adminUsername" type="text" placeholder="Enter username">
+  if(!incident) return;
 
-      <label>Password</label>
-      <input id="adminPassword" type="password" placeholder="Enter password">
-
-      <button id="adminLoginButton">
-        Sign In
-      </button>
-
-      <p id="loginMessage" class="login-message"></p>
-    </section>
-  `;
-
-  document.getElementById("adminLoginButton").onclick =
-    checkAdminLogin;
-}
-
-function checkAdminLogin() {
-  const username =
-    document.getElementById("adminUsername").value.trim();
-
-  const password =
-    document.getElementById("adminPassword").value;
-
-  if (username === "Ahmed" && password === "123") {
-    administration();
-  } else {
-    document.getElementById("loginMessage").textContent =
-      "Incorrect username or password.";
-  }
-}
-function administration() {
-  const laboratoryOptions = Object.keys(labs)
-    .map(name => `
-      <option value="${name}">
-        ${name}
-      </option>
-    `)
-    .join("");
-
-  main.innerHTML = `
-    <section class="welcome">
-      <h2>Administration</h2>
-      <p>Edit laboratory information without changing the code.</p>
-    </section>
-
-    <section class="panel">
-      <h3>Edit Laboratory</h3>
-
-      <label>Laboratory</label>
-      <select id="editLabSelect">
-        ${laboratoryOptions}
-      </select>
-
-      <label>Laboratory Name</label>
-      <input id="editLabName" type="text">
-
-      <label>Department</label>
-      <input id="editLabDepartment" type="text">
-
-      <label>Building</label>
-      <input id="editLabBuilding" type="text">
-
-      <label>Occupancy</label>
-      <input id="editLabOccupancy" type="text">
-
-      <label>Status</label>
-      <select id="editLabStatus">
-        <option value="Normal">Normal</option>
-        <option value="Over capacity">Over capacity</option>
-        <option value="Under review">Under review</option>
-        <option value="Closed">Closed</option>
-      </select>
-
-      <label>Main Hazards</label>
-      <textarea id="editLabHazards"></textarea>
-
-      <label>Required PPE</label>
-      <textarea id="editLabPpe"></textarea>
-
-      <label>Emergency Equipment</label>
-      <textarea id="editLabEquipment"></textarea>
-
-      <label>Responsible Contact</label>
-      <input id="editLabContact" type="text">
-
-      <div class="admin-buttons">
-        <button id="saveLabButton">Save Changes</button>
-        <button id="resetLabButton" class="secondary-button">
-          Reset Saved Data
-        </button>
-      </div>
-
-      <p id="adminMessage"></p>
-    </section>
-  `;
-
-  loadLaboratoryIntoForm();
-  document.getElementById("resetLabButton").onclick =
-    resetSavedLaboratoryData;
-    main.innerHTML += `
-    <section class="panel" style="margin-top:22px">
-      <h3>Add New Laboratory</h3>
-
-      <label>Laboratory Name</label>
-      <input id="addLabName" type="text">
-
-      <label>Department</label>
-      <input id="addLabDepartment" type="text">
-
-      <label>Building</label>
-      <input id="addLabBuilding" type="text">
-
-      <label>Occupancy</label>
-      <input id="addLabOccupancy" type="text">
-
-      <label>Status</label>
-      <select id="addLabStatus">
-        <option value="Normal">Normal</option>
-        <option value="Over capacity">Over capacity</option>
-        <option value="Under review">Under review</option>
-        <option value="Closed">Closed</option>
-      </select>
-
-      <label>Main Hazards</label>
-      <textarea id="addLabHazards"></textarea>
-
-      <label>Required PPE</label>
-      <textarea id="addLabPpe"></textarea>
-
-      <label>Emergency Equipment</label>
-      <textarea id="addLabEquipment"></textarea>
-
-      <label>Responsible Contact</label>
-      <input id="addLabContact" type="text">
-
-      <button id="addLabButton">
-        Add Laboratory
-      </button>
-
-      <p id="addLabMessage"></p>
-    </section>
-  `;
-
-  document.getElementById("addLabButton").onclick =
-    addNewLaboratory;
-  document.getElementById("editLabSelect").onchange =
-    loadLaboratoryIntoForm;
-
-  document.getElementById("saveLabButton").onclick =
-    saveLaboratoryFromForm;
-
-  document.getElementById("resetLabButton").onclick =
-    resetSavedLaboratoryData;
-}
-function loadLaboratoryIntoForm() {
-  const selectedName =
-    document.getElementById("editLabSelect").value;
-
-  const lab = labs[selectedName];
-
-  if (!lab) {
-    return;
-  }
-
-  document.getElementById("editLabName").value = selectedName;
-  document.getElementById("editLabDepartment").value =
-    lab.department || "";
-  document.getElementById("editLabBuilding").value =
-    lab.location || "";
-  document.getElementById("editLabOccupancy").value =
-    lab.occupancy || "";
-  document.getElementById("editLabStatus").value =
-    lab.status || "Normal";
-  document.getElementById("editLabHazards").value =
-    lab.hazards || "";
-  document.getElementById("editLabPpe").value =
-    lab.ppe || "";
-  document.getElementById("editLabEquipment").value =
-    lab.equipment || "";
-  document.getElementById("editLabContact").value =
-    lab.contact || "";
-}
-
-function saveLaboratoryFromForm() {
-  const oldName =
-    document.getElementById("editLabSelect").value;
-
-  const newName =
-    document.getElementById("editLabName").value.trim();
-
-  if (!newName) {
-    alert("Please enter a laboratory name.");
-    return;
-  }
-
-  const updatedLaboratory = {
-    department:
-      document.getElementById("editLabDepartment").value.trim(),
-
-    location:
-      document.getElementById("editLabBuilding").value.trim(),
-
-    occupancy:
-      document.getElementById("editLabOccupancy").value.trim(),
-
-    status:
-      document.getElementById("editLabStatus").value,
-
-    hazards:
-      document.getElementById("editLabHazards").value.trim(),
-
-    ppe:
-      document.getElementById("editLabPpe").value.trim(),
-
-    equipment:
-      document.getElementById("editLabEquipment").value.trim(),
-
-    contact:
-      document.getElementById("editLabContact").value.trim()
-  };
-
-  if (newName !== oldName) {
-    delete labs[oldName];
-  }
-
-  labs[newName] = updatedLaboratory;
-
-  localStorage.setItem(
-    "ehsLaboratories",
-    JSON.stringify(labs)
-  );
-function addNewLaboratory() {
-  const name =
-    document.getElementById("addLabName").value.trim();
-
-  if (!name) {
-    alert("Please enter a laboratory name.");
-    return;
-  }
-
-  if (labs[name]) {
-    alert("This laboratory already exists.");
-    return;
-  }
-
-  labs[name] = {
-    department:
-      document.getElementById("addLabDepartment").value.trim(),
-
-    location:
-      document.getElementById("addLabBuilding").value.trim(),
-
-    occupancy:
-      document.getElementById("addLabOccupancy").value.trim(),
-
-    status:
-      document.getElementById("addLabStatus").value,
-
-    hazards:
-      document.getElementById("addLabHazards").value.trim(),
-
-    ppe:
-      document.getElementById("addLabPpe").value.trim(),
-
-    equipment:
-      document.getElementById("addLabEquipment").value.trim(),
-
-    contact:
-      document.getElementById("addLabContact").value.trim()
-  };
-
-  localStorage.setItem(
-    "ehsLaboratories",
-    JSON.stringify(labs)
-  );
-
-  document.getElementById("addLabMessage").textContent =
-    "Laboratory added successfully.";
-
-  document.getElementById("addLabName").value = "";
-  document.getElementById("addLabDepartment").value = "";
-  document.getElementById("addLabBuilding").value = "";
-  document.getElementById("addLabOccupancy").value = "";
-  document.getElementById("addLabHazards").value = "";
-  document.getElementById("addLabPpe").value = "";
-  document.getElementById("addLabEquipment").value = "";
-  document.getElementById("addLabContact").value = "";
-
-  refreshLaboratorySelector(name);
-}
-  document.getElementById("adminMessage").textContent =
-    "Laboratory information saved successfully.";
-
-  refreshLaboratorySelector(newName);
-}
-
-function refreshLaboratorySelector(selectedName) {
-  const selector =
-    document.getElementById("editLabSelect");
-
-  selector.innerHTML = Object.keys(labs)
-    .map(name => `
-      <option value="${name}">
-        ${name}
-      </option>
-    `)
-    .join("");
-
-  selector.value = selectedName;
-}
-
-function resetSavedLaboratoryData() {
-  const confirmation = confirm(
-    "Reset all saved laboratory changes?"
-  );
-
-  if (!confirmation) {
-    return;
-  }
-
-  localStorage.removeItem("ehsLaboratories");
-
-  alert(
-    "Saved laboratory changes have been removed. Refresh the page to restore the original sample data."
-  );
-
-  location.reload();
-}
-function openProfile(name, data) {
-  document.getElementById("mName").textContent = name;
+  document.getElementById("mName").textContent =
+    `${incident.id} — ${incident.title}`;
 
   document.getElementById("mLocation").textContent =
-    (data.department ? data.department + " • " : "") +
-    data.location;
+    `${incident.building} • ${incident.department} • ${incident.laboratory}`;
 
-  document.getElementById("mOccupancy").textContent =
-    data.occupancy + " — " + data.status;
+  document.getElementById("mHazards").textContent =
+    `Severity: ${incident.severity}`;
 
-  document.getElementById("mHazards").textContent = data.hazards;
-  document.getElementById("mPpe").textContent = data.ppe;
-  document.getElementById("mEquipment").textContent = data.equipment;
-  document.getElementById("mContact").textContent = data.contact;
+  document.getElementById("mPpe").textContent =
+    `Status: ${incident.status}`;
+
+  document.getElementById("mEquipment").textContent =
+    `Date: ${incident.date}`;
+
+  document.getElementById("mContact").textContent =
+    incident.description;
+
+  document.getElementById("mIncidents").textContent =
+    "This incident is linked to the selected location.";
 
   document.getElementById("modal").style.display = "flex";
 }
 
-function buildingProfile(name) {
+function openProfile(name,data){
+  const related = incidents
+    .filter(incident => incident.laboratory === name)
+    .map(incident => `${incident.id} — ${incident.title}`)
+    .join("<br>") || "No incidents recorded.";
+
+  document.getElementById("mName").textContent = name;
+  document.getElementById("mLocation").textContent =
+    `${data.department} • ${data.location}`;
+  document.getElementById("mHazards").textContent = data.hazards;
+  document.getElementById("mPpe").textContent = data.ppe;
+  document.getElementById("mEquipment").textContent = data.equipment;
+  document.getElementById("mContact").textContent = data.contact;
+  document.getElementById("mIncidents").innerHTML = related;
+
+  document.getElementById("modal").style.display = "flex";
+}
+
+function buildingProfile(name){
   const building = buildings[name];
-
-  const departments = building.departments.map(department => `
-    <div class="lab-row" data-department="${department}">
-      <div>
-        <div class="lab-name">${department}</div>
-        <div class="lab-location">Click to view laboratories</div>
-      </div>
-
-      <div>›</div>
-    </div>
-  `).join("");
 
   main.innerHTML = `
     <section class="welcome">
-      <button class="panel button" onclick="mapPage()">
-        ← Back to Map
-      </button>
-
+      <button onclick="mapPage()">← Back to Map</button>
       <h2 style="margin-top:20px">${name}</h2>
       <p>${building.location} • ${building.status}</p>
     </section>
 
     <section class="panel">
       <h3>Building Safety Profile</h3>
-
-      <p style="line-height:1.8;color:#607d8b">
-        ${building.occupancy}<br>
+      <p>
         Hazards: ${building.hazards}<br>
         Emergency equipment: ${building.equipment}<br>
         Contact: ${building.contact}
       </p>
 
-      <h3 style="margin-top:24px">
-        Departments in this Building
-      </h3>
+      <h3>Departments in this Building</h3>
 
-      ${departments}
+      ${building.departments.map(department => `
+        <div class="lab-row"
+             onclick="departmentProfile('${department}','${name}')">
+          <div class="lab-name">${department}</div>
+          <div>›</div>
+        </div>
+      `).join("")}
     </section>
   `;
-
-  document.querySelectorAll("[data-department]").forEach(item => {
-    item.onclick = () =>
-      departmentProfile(item.dataset.department, name);
-  });
 }
 
-function departmentProfile(name, buildingName) {
+function departmentProfile(name,buildingName){
   const departmentLabs = Object.entries(labs)
-    .filter(([, lab]) => lab.department === name);
-
-  const rows = departmentLabs.length
-    ? departmentLabs.map(([labName, lab]) => `
-        <div class="lab-row" data-lab="${labName}">
-          <div>
-            <div class="lab-name">${labName}</div>
-            <div class="lab-location">
-              ${lab.location} • ${lab.status}
-            </div>
-          </div>
-
-          <div class="occupancy">${lab.occupancy}</div>
-        </div>
-      `).join("")
-    : `<p style="color:#607d8b">
-         No laboratories have been added yet.
-       </p>`;
+    .filter(([,lab]) => lab.department === name);
 
   main.innerHTML = `
     <section class="welcome">
-      <button class="panel button" onclick="buildingProfile('${buildingName}')">
+      <button onclick="buildingProfile('${buildingName}')">
         ← Back to ${buildingName}
       </button>
 
       <h2 style="margin-top:20px">${name}</h2>
-      <p>Laboratories and safety information</p>
     </section>
 
     <section class="panel">
       <h3>Laboratories in this Department</h3>
-      ${rows}
+      ${departmentLabs.map(([labName,lab]) => `
+        <div class="lab-row" onclick="openProfile('${labName}',labs['${labName}'])">
+          <div>
+            <div class="lab-name">${labName}</div>
+            <div class="lab-location">${lab.location}</div>
+          </div>
+          <span class="status ${
+            lab.status === "Normal" ? "normal" : "attention"
+          }">${lab.status}</span>
+        </div>
+      `).join("")}
+    </section>
+  `;
+}
+
+function adminLogin(){
+  main.innerHTML = `
+    <section class="welcome">
+      <h2>Restricted Administration</h2>
+      <p>Approved personnel only.</p>
+    </section>
+
+    <section class="panel">
+      <label>Username</label>
+      <input id="adminUsername">
+
+      <label>Password</label>
+      <input id="adminPassword" type="password">
+
+      <button onclick="checkAdminLogin()">Sign In</button>
+      <p id="loginMessage"></p>
+    </section>
+  `;
+}
+
+function checkAdminLogin(){
+  const user = document.getElementById("adminUsername").value;
+  const pass = document.getElementById("adminPassword").value;
+
+  if(user === "Ahmed" && pass === "123"){
+    administration();
+  }else{
+    document.getElementById("loginMessage").textContent =
+      "Incorrect username or password.";
+  }
+}
+
+function administration(){
+  main.innerHTML = `
+    <section class="welcome">
+      <h2>Administration</h2>
+      <p>Manage laboratory information.</p>
+    </section>
+
+    <section class="panel">
+      <button onclick="showAddForm()">Add Laboratory</button>
+      <button onclick="showEditForm()">Edit Laboratory</button>
+    </section>
+
+    <section id="adminFormArea"></section>
+  `;
+}
+
+function showAddForm(){
+  document.getElementById("adminFormArea").innerHTML = `
+    <section class="panel">
+      <h3>Add Laboratory</h3>
+
+      <label>Laboratory Name</label>
+      <input id="addName">
+
+      <label>Department</label>
+      <input id="addDepartment">
+
+      <label>Building</label>
+      <input id="addBuilding">
+
+      <label>Status</label>
+      <select id="addStatus">
+        <option>Normal</option>
+        <option>Under review</option>
+        <option>Closed</option>
+      </select>
+
+      <label>Main Hazards</label>
+      <textarea id="addHazards"></textarea>
+
+      <label>Required PPE</label>
+      <textarea id="addPpe"></textarea>
+
+      <label>Emergency Equipment</label>
+      <textarea id="addEquipment"></textarea>
+
+      <label>Responsible Contact</label>
+      <input id="addContact">
+
+      <button onclick="addLaboratory()">Save Laboratory</button>
+    </section>
+  `;
+}
+
+function addLaboratory(){
+  const name = document.getElementById("addName").value.trim();
+
+  if(!name || labs[name]){
+    alert("Enter a unique laboratory name.");
+    return;
+  }
+
+  labs[name] = {
+    department:document.getElementById("addDepartment").value,
+    location:document.getElementById("addBuilding").value,
+    status:document.getElementById("addStatus").value,
+    hazards:document.getElementById("addHazards").value,
+    ppe:document.getElementById("addPpe").value,
+    equipment:document.getElementById("addEquipment").value,
+    contact:document.getElementById("addContact").value
+  };
+
+  localStorage.setItem("ehsLaboratories",JSON.stringify(labs));
+  alert("Laboratory added successfully.");
+  administration();
+}
+
+function showEditForm(){
+  const options = Object.keys(labs)
+    .map(name => `<option>${name}</option>`)
+    .join("");
+
+  document.getElementById("adminFormArea").innerHTML = `
+    <section class="panel">
+      <h3>Edit Laboratory</h3>
+
+      <label>Select Laboratory</label>
+      <select id="editSelect" onchange="loadEditForm()">
+        ${options}
+      </select>
+
+      <div id="editFields"></div>
     </section>
   `;
 
-  bindInteractions();
+  loadEditForm();
 }
 
-function bindInteractions() {
+function loadEditForm(){
+  const name = document.getElementById("editSelect").value;
+  const lab = labs[name];
+
+  document.getElementById("editFields").innerHTML = `
+    <label>Laboratory Name</label>
+    <input id="editName" value="${name}">
+
+    <label>Department</label>
+    <input id="editDepartment" value="${lab.department}">
+
+    <label>Building</label>
+    <input id="editBuilding" value="${lab.location}">
+
+    <label>Status</label>
+    <select id="editStatus">
+      <option ${lab.status==="Normal"?"selected":""}>Normal</option>
+      <option ${lab.status==="Under review"?"selected":""}>Under review</option>
+      <option ${lab.status==="Closed"?"selected":""}>Closed</option>
+    </select>
+
+    <label>Main Hazards</label>
+    <textarea id="editHazards">${lab.hazards}</textarea>
+
+    <label>Required PPE</label>
+    <textarea id="editPpe">${lab.ppe}</textarea>
+
+    <label>Emergency Equipment</label>
+    <textarea id="editEquipment">${lab.equipment}</textarea>
+
+    <label>Responsible Contact</label>
+    <input id="editContact" value="${lab.contact}">
+
+    <button onclick="saveEditedLaboratory('${name}')">
+      Save Changes
+    </button>
+  `;
+}
+
+function saveEditedLaboratory(oldName){
+  const newName = document.getElementById("editName").value.trim();
+
+  if(!newName){
+    alert("Laboratory name is required.");
+    return;
+  }
+
+  if(newName !== oldName){
+    delete labs[oldName];
+  }
+
+  labs[newName] = {
+    department:document.getElementById("editDepartment").value,
+    location:document.getElementById("editBuilding").value,
+    status:document.getElementById("editStatus").value,
+    hazards:document.getElementById("editHazards").value,
+    ppe:document.getElementById("editPpe").value,
+    equipment:document.getElementById("editEquipment").value,
+    contact:document.getElementById("editContact").value
+  };
+
+  localStorage.setItem("ehsLaboratories",JSON.stringify(labs));
+  alert("Laboratory updated successfully.");
+  administration();
+}
+
+function simplePage(title,description,content){
+  main.innerHTML = `
+    <section class="welcome">
+      <h2>${title}</h2>
+      <p>${description}</p>
+    </section>
+
+    <section class="panel">
+      ${content}
+    </section>
+  `;
+}
+
+function ehsAssistant(){
+  main.innerHTML = `
+    <section class="welcome">
+      <h2>Controlled EHS Assistant</h2>
+      <p>Ask questions about approved EHS procedures.</p>
+    </section>
+
+    <section class="panel">
+      <h3>How can I help?</h3>
+
+      <button onclick="assistantAnswer('ppe')">
+        What PPE is required?
+      </button>
+
+      <button onclick="assistantAnswer('spill')">
+        What should I do after a spill?
+      </button>
+
+      <div id="assistantAnswer" class="assistant-answer">
+        Select a question above.
+      </div>
+    </section>
+  `;
+}
+
+function assistantAnswer(type){
+  const box = document.getElementById("assistantAnswer");
+
+  box.innerHTML = type === "ppe"
+    ? "<strong>Required PPE:</strong><br>Follow the laboratory procedure and use the specified safety glasses, laboratory coat, closed shoes, gloves, or other required PPE."
+    : "<strong>After a spill:</strong><br>Keep people away, alert nearby personnel, follow the approved spill procedure, and contact EHS. Do not clean the spill unless trained and authorized.";
+}
+
+function bindInteractions(){
   document.querySelectorAll("[data-lab]").forEach(item => {
-    item.onclick = () => {
-      openProfile(item.dataset.lab, labs[item.dataset.lab]);
-    };
+    item.onclick = () =>
+      openProfile(item.dataset.lab,labs[item.dataset.lab]);
   });
 
   document.querySelectorAll("[data-building]").forEach(item => {
@@ -1122,67 +819,47 @@ function bindInteractions() {
     };
   });
 }
-document.getElementById("closeModal").onclick = function() {
+
+document.getElementById("closeModal").onclick = () => {
   document.getElementById("modal").style.display = "none";
 };
 
-document.getElementById("modal").onclick = function(event) {
-  if (event.target.id === "modal") {
+document.getElementById("modal").onclick = event => {
+  if(event.target.id === "modal"){
     document.getElementById("modal").style.display = "none";
   }
 };
+
 document.querySelectorAll("nav a").forEach(link => {
   link.onclick = event => {
     event.preventDefault();
 
-    document.querySelectorAll("nav a").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    link.classList.add("active");
-
     const section = link.dataset.section;
 
-    if (section === "Dashboard") {
-      dashboard();
+    if(section === "Dashboard") dashboard();
+    if(section === "Digital Twin Map") mapPage();
+    if(section === "Laboratories") laboratories();
 
-    } else if (section === "Laboratories") {
-      laboratories();
-
-    } else if (section === "Digital Twin Map") {
-      mapPage();
-
-    } else if (section === "Documents") {
+    if(section === "Documents"){
       simplePage(
         "EHS Documents",
-        "Access approved safety documents.",
-        `
-          <h3>Document Library</h3>
-          <p>Sample documents will be added here.</p>
-        `
+        "Access approved EHS documents.",
+        "<h3>Document Library</h3><p>Documents will be added here.</p>"
       );
+    }
 
-    } else if (section === "Contacts") {
+    if(section === "Contacts"){
       simplePage(
         "EHS Contacts",
-        "Find the appropriate safety contact.",
-        `
-          <h3>Contact Directory</h3>
-          <p>
-            EHS Main Office<br>
-            Chemical Safety Specialist<br>
-            Emergency Response<br>
-            Facilities and Maintenance
-          </p>
-        `
+        "Find the appropriate EHS contact.",
+        "<h3>Contact Directory</h3><p>EHS Main Office<br>Chemical Safety Specialist<br>Emergency Response</p>"
       );
-
-    } else if (section === "EHS Assistant") {
-      ehsAssistantPage();
-
-    } else if (section === "Administration") {
-      adminLogin();
     }
+
+    if(section === "EHS Assistant") ehsAssistant();
+    if(section === "Administration") adminLogin();
+
+    setActiveNavigation(section);
   };
 });
 
