@@ -255,7 +255,6 @@ function dashboard(){
       </div>
 
       <div class="card warning">
-        <div class="card-label">Laboratories Requiring Attention</div>
         <div class="card-number">
           ${Object.values(labs).filter(lab => lab.status !== "Normal").length}
         </div>
@@ -361,7 +360,6 @@ function laboratories(){
         <select id="statusFilter">
           <option value="">All Statuses</option>
           <option>Normal</option>
-          <option>Under review</option>
           <option>Closed</option>
         </select>
       </div>
@@ -629,7 +627,6 @@ function showAddForm(){
       <label>Status</label>
       <select id="addStatus">
         <option>Normal</option>
-        <option>Under review</option>
         <option>Closed</option>
       </select>
 
