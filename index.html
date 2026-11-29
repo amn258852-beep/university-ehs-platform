@@ -357,11 +357,12 @@ function laboratories(){
           <option>Materials Engineering Department</option>
         </select>
 
-        <select id="statusFilter">
-          <option value="">All Statuses</option>
-          <option>Normal</option>
-          <option>Closed</option>
-        </select>
+ <select id="statusFilter">
+  <option value="">All Statuses</option>
+  <option>Normal</option>
+  <option>Pending - Review</option>
+  <option>Closed</option>
+</select>
       </div>
 
       <div id="laboratoryResults"></div>
@@ -625,10 +626,11 @@ function showAddForm(){
       <input id="addBuilding">
 
       <label>Status</label>
-      <select id="addStatus">
-        <option>Normal</option>
-        <option>Closed</option>
-      </select>
+     <select id="addStatus">
+  <option>Normal</option>
+  <option>Pending - Review</option>
+  <option>Closed</option>
+</select>
 
       <label>Main Hazards</label>
       <textarea id="addHazards"></textarea>
@@ -705,12 +707,11 @@ function loadEditForm(){
     <label>Building</label>
     <input id="editBuilding" value="${lab.location}">
 
-    <label>Status</label>
-    <select id="editStatus">
-      <option ${lab.status==="Normal"?"selected":""}>Normal</option>
-      <option ${lab.status==="Pending - review"?"selected":""}>Pending - review</option>
-      <option ${lab.status==="Closed"?"selected":""}>Closed</option>
-    </select>
+<select id="editStatus">
+  <option ${lab.status==="Normal"?"selected":""}>Normal</option>
+  <option ${lab.status==="Pending - Review"?"selected":""}>Pending - Review</option>
+  <option ${lab.status==="Closed"?"selected":""}>Closed</option>
+</select>
 
     <label>Main Hazards</label>
     <textarea id="editHazards">${lab.hazards}</textarea>
