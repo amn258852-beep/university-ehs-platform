@@ -831,43 +831,7 @@ function mapPage() {
   bindInteractions();
 }
 
-    <section class="panel">
-  <h3>Campus Safety Map</h3>
-  ${mapHtml()}
-</section>
 
-<section class="panel incident-panel">
-  <h3>Incidents Across the Campus</h3>
-
-  ${
-    incidents.map(incident => `
-      <div class="incident-row"
-           onclick="showIncident('${incident.id}')">
-
-        <div>
-          <strong>${incident.id} — ${incident.title}</strong>
-          <p>
-            ${incident.building} •
-            ${incident.department} •
-            ${incident.laboratory}
-          </p>
-        </div>
-
-        <span class="status ${
-          incident.status === "Closed"
-            ? "normal"
-            : "attention"
-        }">
-          ${incident.status}
-        </span>
-      </div>
-    `).join("")
-  }
-</section>
-  `;
-
-  bindInteractions();
-}
 function adminLogin() {
   main.innerHTML = `
     <section class="welcome">
