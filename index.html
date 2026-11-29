@@ -146,7 +146,7 @@ let labs = {
   "Biology Lab 105": {
     department:"Biology Department",
     location:"Science Building",
-    status:"Under review",
+    status:"Pending - Review",
     hazards:"Biological materials, sharps, laboratory chemicals",
     ppe:"Laboratory coat, gloves, safety glasses",
     equipment:"Eyewash station, biological spill kit, fire extinguisher",
@@ -172,7 +172,7 @@ const incidents = [
     department:"Chemistry Department",
     laboratory:"Chemistry Lab 204",
     severity:"Medium",
-    status:"Under Review",
+    status:"Pending - Review",
     date:"2026-11-20",
     description:"Minor chemical spill reported during laboratory activity."
   },
@@ -708,7 +708,7 @@ function loadEditForm(){
     <label>Status</label>
     <select id="editStatus">
       <option ${lab.status==="Normal"?"selected":""}>Normal</option>
-      <option ${lab.status==="Under review"?"selected":""}>Under review</option>
+      <option ${lab.status==="Pending - review"?"selected":""}>Pending - review</option>
       <option ${lab.status==="Closed"?"selected":""}>Closed</option>
     </select>
 
