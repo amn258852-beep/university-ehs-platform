@@ -287,21 +287,33 @@ function dashboard(){
 }
 
 function mapHtml(){
+  const scienceCount = Object.values(labs)
+    .filter(lab => lab.location === "Science Building")
+    .length;
+
+  const engineeringCount = Object.values(labs)
+    .filter(lab => lab.location === "Engineering Building")
+    .length;
+
+  const researchCount = Object.values(labs)
+    .filter(lab => lab.location === "Research Complex")
+    .length;
+
   return `
     <div class="map">
       <div class="building one" data-building="Science Building">
         Science Building<br>
-        <span class="dot green"></span>12 laboratories
+        <span class="dot green"></span>${scienceCount} laboratories
       </div>
 
       <div class="building two" data-building="Engineering Building">
         Engineering Building<br>
-        <span class="dot orange"></span>8 laboratories
+        <span class="dot orange"></span>${engineeringCount} laboratories
       </div>
 
       <div class="building three" data-building="Research Complex">
         Research Complex<br>
-        <span class="dot green"></span>18 laboratories
+        <span class="dot green"></span>${researchCount} laboratories
       </div>
     </div>
 
