@@ -146,7 +146,7 @@ let labs = {
   "Biology Lab 105": {
     department:"Biology Department",
     location:"Science Building",
-    status:"Pending - Review",
+    status:"Incident Under Review",
     hazards:"Biological materials, sharps, laboratory chemicals",
     ppe:"Laboratory coat, gloves, safety glasses",
     equipment:"Eyewash station, biological spill kit, fire extinguisher",
@@ -172,7 +172,7 @@ const incidents = [
     department:"Chemistry Department",
     laboratory:"Chemistry Lab 204",
     severity:"Medium",
-    status:"Pending - Review",
+    status:"Requires Review",
     date:"2026-11-20",
     description:"Minor chemical spill reported during laboratory activity."
   },
@@ -372,7 +372,7 @@ function laboratories(){
  <select id="statusFilter">
   <option value="">All Statuses</option>
   <option>Normal</option>
-  <option>Pending - Review</option>
+  <option>Requires Review</option>
   <option>Closed</option>
 </select>
       </div>
