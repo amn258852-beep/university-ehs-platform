@@ -4,7 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>University EHS Platform</title>
+.incident-panel {
+  margin-top: 22px;
+}
 
+.incident-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf1f2;
+}
+
+.incident-row:last-child {
+  border-bottom: none;
+}
+
+.incident-row p {
+  margin: 6px 0 0;
+  color: #78909c;
+  font-size: 13px;
+}
 <style>
   .admin-choice-panel button {
   margin-right: 10px;
@@ -353,7 +373,19 @@ const savedLaboratories =
 if (savedLaboratories) {
   labs = JSON.parse(savedLaboratories);
 }
-function dashboard() {
+  function setActiveNavigation(sectionName) {
+  document.querySelectorAll("nav a").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  const selectedLink =
+    document.querySelector(`[data-section="${sectionName}"]`);
+
+  if (selectedLink) {
+    selectedLink.classList.add("active");
+  }
+}
+function dashboard() {  setActiveNavigation("Dashboard");
   main.innerHTML = `
     <section class="welcome">
       <h2>EHS Overview</h2>
@@ -367,11 +399,7 @@ function dashboard() {
         <div class="card-note">Across the university campus</div>
       </div>
 
-      <div class="card blue">
-        <div class="card-label">Estimated Occupants</div>
-        <div class="card-number">126</div>
-        <div class="card-note">Sample data</div>
-      </div>
+      
 
       <div class="card warning">
         <div class="card-label">Laboratories Requiring Attention</div>
@@ -692,6 +720,7 @@ function showAssistantAnswer(type) {
   mapPage();
 }
 function mapPage() {
+    setActiveNavigation("Digital Twin Map");
   main.innerHTML = `
     <section class="welcome">
       <h2>University EHS Digital Twin</h2>
@@ -699,9 +728,37 @@ function mapPage() {
     </section>
 
     <section class="panel">
-      <h3>Campus Safety Map</h3>
-      ${mapHtml()}
-    </section>
+  <h3>Campus Safety Map</h3>
+  ${mapHtml()}
+</section>
+
+<section class="panel incident-panel">
+  <h3>Incident Register</h3>
+
+  <div class="incident-row">
+    <div>
+      <strong>INC-001 — Minor Chemical Spill</strong>
+      <p>Science Building • Chemistry Department</p>
+    </div>
+    <span class="status attention">Under Review</span>
+  </div>
+
+  <div class="incident-row">
+    <div>
+      <strong>INC-002 — Slip Incident</strong>
+      <p>Engineering Building • Materials Department</p>
+    </div>
+    <span class="status normal">Closed</span>
+  </div>
+
+  <div class="incident-row">
+    <div>
+      <strong>INC-003 — Equipment Damage</strong>
+      <p>Research Complex • Research Department</p>
+    </div>
+    <span class="status attention">Open</span>
+  </div>
+</section>
   `;
 
   bindInteractions();
@@ -803,8 +860,7 @@ function administration() {
       <label>Building</label>
       <input id="editLabBuilding" type="text">
 
-      <label>Occupancy</label>
-      <input id="editLabOccupancy" type="text">
+    
 
       <label>Status</label>
       <select id="editLabStatus">
@@ -856,8 +912,7 @@ function administration() {
       <label>Building</label>
       <input id="addLabBuilding" type="text">
 
-      <label>Occupancy</label>
-      <input id="addLabOccupancy" type="text">
+
 
       <label>Status</label>
       <select id="addLabStatus">
@@ -905,8 +960,7 @@ function loadLaboratoryIntoForm() {
     lab.department || "";
   document.getElementById("editLabBuilding").value =
     lab.location || "";
-  document.getElementById("editLabOccupancy").value =
-    lab.occupancy || "";
+
   document.getElementById("editLabStatus").value =
     lab.status || "Normal";
   document.getElementById("editLabHazards").value =
@@ -938,9 +992,7 @@ function saveLaboratoryFromForm() {
     location:
       document.getElementById("editLabBuilding").value.trim(),
 
-    occupancy:
-      document.getElementById("editLabOccupancy").value.trim(),
-
+   
     status:
       document.getElementById("editLabStatus").value,
 
@@ -988,8 +1040,7 @@ function addNewLaboratory() {
     location:
       document.getElementById("addLabBuilding").value.trim(),
 
-    occupancy:
-      document.getElementById("addLabOccupancy").value.trim(),
+  
 
     status:
       document.getElementById("addLabStatus").value,
@@ -1018,7 +1069,7 @@ function addNewLaboratory() {
   document.getElementById("addLabName").value = "";
   document.getElementById("addLabDepartment").value = "";
   document.getElementById("addLabBuilding").value = "";
-  document.getElementById("addLabOccupancy").value = "";
+
   document.getElementById("addLabHazards").value = "";
   document.getElementById("addLabPpe").value = "";
   document.getElementById("addLabEquipment").value = "";
