@@ -337,6 +337,30 @@ let buildings = {
       "Chemistry Department",
       "Biology Department"
     ]
+    const incidents = [
+  {
+    id: "INC-001",
+    title: "Minor Chemical Spill",
+    building: "Science Building",
+    department: "Chemistry Department",
+    laboratory: "Chemistry Lab 204",
+    severity: "Medium",
+    status: "Under Review",
+    date: "2026-11-20",
+    description: "Minor chemical spill reported during laboratory activity."
+  },
+  {
+    id: "INC-002",
+    title: "Equipment Damage",
+    building: "Engineering Building",
+    department: "Materials Engineering Department",
+    laboratory: "Materials Lab 310",
+    severity: "Low",
+    status: "Closed",
+    date: "2026-11-18",
+    description: "Laboratory equipment was damaged during operation."
+  }
+];
   },
 
   "Engineering Building": {
@@ -432,7 +456,7 @@ function dashboard() {  setActiveNavigation("Dashboard");
 
 function mapHtml() {
   return `
-<div class="map" onclick="openDigitalTwinMap()">
+<div class="map">
 <div class="building one" data-building="Science Building">
         Science Building<br>
         <span class="dot green"></span>12 laboratories
@@ -719,13 +743,93 @@ function showAssistantAnswer(type) {
   mapLink.classList.add("active");
   mapPage();
 }
+  function showIncident(incidentId) {
+  const incident =
+    incidents.find(item => item.id === incidentId);
+
+  if (!incident) {
+    return;
+  }
+
+  document.getElementById("mName").textContent =
+    incident.id + " — " + incident.title;
+
+  document.getElementById("mLocation").textContent =
+    incident.building + " • " +
+    incident.department + " • " +
+    incident.laboratory;
+
+  document.getElementById("mHazards").textContent =
+    "Severity: " + incident.severity;
+
+  document.getElementById("mPpe").textContent =
+    "Status: " + incident.status;
+
+  document.getElementById("mEquipment").textContent =
+    "Date: " + incident.date;
+
+  document.getElementById("mContact").textContent =
+    incident.description;
+
+  document.getElementById("modal").style.display = "flex";
+}
 function mapPage() {
-    setActiveNavigation("Digital Twin Map");
+  setActiveNavigation("Digital Twin Map");
+
   main.innerHTML = `
     <section class="welcome">
-      <h2>University EHS Digital Twin</h2>
-      <p>Explore buildings, laboratories, hazards, and emergency information.</p>
+
+      <button class="panel button" onclick="dashboard()">
+        ← Back to Dashboard
+      </button>
+
+      <h2 style="margin-top:20px">
+        University EHS Digital Twin
+      </h2>
+
+      <p>
+        Explore buildings, departments, laboratories, and incidents.
+      </p>
     </section>
+
+    <section class="panel">
+      <h3>Campus Safety Map</h3>
+      ${mapHtml()}
+    </section>
+
+    <section class="panel incident-panel">
+      <h3>Incidents Across the Campus</h3>
+
+      <div class="incident-row">
+        <div>
+          <strong>INC-001 — Minor Chemical Spill</strong>
+          <p>
+            Science Building • Chemistry Department • Chemistry Lab 204
+          </p>
+        </div>
+
+        <span class="status attention">
+          Under Review
+        </span>
+      </div>
+
+      <div class="incident-row">
+        <div>
+          <strong>INC-002 — Equipment Damage</strong>
+          <p>
+            Engineering Building • Materials Engineering Department • Materials Lab 310
+          </p>
+        </div>
+
+        <span class="status normal">
+          Closed
+        </span>
+      </div>
+    </section>
+  `;
+
+  bindInteractions();
+}
 
     <section class="panel">
   <h3>Campus Safety Map</h3>
@@ -733,31 +837,32 @@ function mapPage() {
 </section>
 
 <section class="panel incident-panel">
-  <h3>Incident Register</h3>
+  <h3>Incidents Across the Campus</h3>
 
-  <div class="incident-row">
-    <div>
-      <strong>INC-001 — Minor Chemical Spill</strong>
-      <p>Science Building • Chemistry Department</p>
-    </div>
-    <span class="status attention">Under Review</span>
-  </div>
+  ${
+    incidents.map(incident => `
+      <div class="incident-row"
+           onclick="showIncident('${incident.id}')">
 
-  <div class="incident-row">
-    <div>
-      <strong>INC-002 — Slip Incident</strong>
-      <p>Engineering Building • Materials Department</p>
-    </div>
-    <span class="status normal">Closed</span>
-  </div>
+        <div>
+          <strong>${incident.id} — ${incident.title}</strong>
+          <p>
+            ${incident.building} •
+            ${incident.department} •
+            ${incident.laboratory}
+          </p>
+        </div>
 
-  <div class="incident-row">
-    <div>
-      <strong>INC-003 — Equipment Damage</strong>
-      <p>Research Complex • Research Department</p>
-    </div>
-    <span class="status attention">Open</span>
-  </div>
+        <span class="status ${
+          incident.status === "Closed"
+            ? "normal"
+            : "attention"
+        }">
+          ${incident.status}
+        </span>
+      </div>
+    `).join("")
+  }
 </section>
   `;
 
@@ -1129,7 +1234,19 @@ function openProfile(name, data) {
   document.getElementById("mPpe").textContent = data.ppe;
   document.getElementById("mEquipment").textContent = data.equipment;
   document.getElementById("mContact").textContent = data.contact;
+const relatedIncidents = incidents.filter(
+  incident => incident.laboratory === name
+);
 
+const incidentText = relatedIncidents.length
+  ? relatedIncidents.map(incident =>
+      `${incident.id} — ${incident.title} (${incident.status})`
+    ).join("<br>")
+  : "No incidents recorded.";
+
+document.getElementById("mContact").innerHTML =
+  data.contact + "<br><br><strong>Related Incidents:</strong><br>" +
+  incidentText;
   document.getElementById("modal").style.display = "flex";
 }
 
