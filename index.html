@@ -86,7 +86,7 @@ main{flex:1;padding:30px;max-width:1500px}
   <h3>Navigation</h3>
   <nav>
     <a href="#" class="active" data-section="Dashboard">Dashboard</a>
-    <a href="#" data-section="Digital Twin Map">Digital Twin Map</a>
+    <a href="#" data-section="Digital Map">Digital Map</a>
     <a href="#" data-section="Laboratories">Laboratories</a>
     <a href="#" data-section="Documents">Documents</a>
     <a href="#" data-section="Contacts">Contacts</a>
@@ -273,7 +273,7 @@ function dashboard(){
 
     <section class="content-grid">
       <div class="panel">
-        <h3>University EHS Digital Twin</h3>
+        <h3>University EHS Digital</h3>
         ${mapHtml()}
       </div>
 
@@ -414,12 +414,12 @@ function renderLaboratories(){
 }
 
 function mapPage(){
-  setActiveNavigation("Digital Twin Map");
+  setActiveNavigation("Digital Map");
 
   main.innerHTML = `
     <section class="welcome">
       <button onclick="dashboard()">← Back to Dashboard</button>
-      <h2 style="margin-top:20px">University EHS Digital Twin</h2>
+      <h2 style="margin-top:20px">University EHS Digital</h2>
       <p>Explore buildings, laboratories, and incidents.</p>
     </section>
 
@@ -837,7 +837,7 @@ document.querySelectorAll("nav a").forEach(link => {
     const section = link.dataset.section;
 
     if(section === "Dashboard") dashboard();
-    if(section === "Digital Twin Map") mapPage();
+    if(section === "Digital Map") mapPage();
     if(section === "Laboratories") laboratories();
 
     if(section === "Documents"){
