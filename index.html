@@ -146,7 +146,7 @@ let labs = {
   "Biology Lab 105": {
     department:"Biology Department",
     location:"Science Building",
-    status:"Incident Under Review",
+    status:"Normal",
     hazards:"Biological materials, sharps, laboratory chemicals",
     ppe:"Laboratory coat, gloves, safety glasses",
     equipment:"Eyewash station, biological spill kit, fire extinguisher",
@@ -156,7 +156,7 @@ let labs = {
   "Materials Lab 310": {
     department:"Materials Engineering Department",
     location:"Engineering Building",
-    status:"Normal",
+    status:"Incident Under Review",
     hazards:"Machinery, noise, dust, heated materials",
     ppe:"Safety glasses, safety shoes, hearing protection",
     equipment:"First-aid kit, fire extinguisher, emergency stop system",
@@ -176,17 +176,18 @@ const incidents = [
     date:"2026-11-20",
     description:"Minor chemical spill reported during laboratory activity."
   },
-  {
-    id:"INC-002",
-    title:"Equipment Damage",
-    building:"Engineering Building",
-    department:"Materials Engineering Department",
-    laboratory:"Materials Lab 310",
-    severity:"Low",
-    status:"Requires Review",
-    date:"2026-11-18",
-    description:"Laboratory equipment was damaged during operation."
-  }
+  
+    {
+  id:"INC-002",
+  title:"Equipment Damage",
+  building:"Engineering Building",
+  department:"Materials Engineering Department",
+  laboratory:"Materials Lab 310",
+  severity:"Low",
+  status:"Incident Under Review",
+  date:"2026-11-18",
+  description:"Laboratory equipment was damaged during operation."
+}
 ];
 
 const buildings = {
