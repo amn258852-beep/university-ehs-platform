@@ -228,62 +228,43 @@ laboratory:"Materials Lab 310",
 }
 ];
 
-const buildings = {
-  "Building 4":{
-    departments:["Chemistry"]
-  },
+const colleges = [
+  "College of Engineering & Physics",
+  "College of Computing and Mathematics",
+  "College of Petroleum Engineering & Geosciences",
+  "College of Chemicals and Materials",
+  "College of Design and Built Environment"
+];
 
-  "Building 7":{
-    departments:["Physics","Bioengineering"]
-  },
+const departments = [
+  "Aerospace Engineering",
+  "Control and Instrumentation Engineering",
+  "Electrical Engineering",
+  "Mechanical Engineering",
+  "Physics",
+  "Computer Engineering",
+  "Industrial and Systems Engineering",
+  "Information and Computer Science",
+  "Mathematics",
+  "Center for Integrative Petroleum Research",
+  "Geosciences",
+  "Petroleum Engineering",
+  "Bioengineering",
+  "Chemical Engineering",
+  "Chemistry",
+  "Materials Science and Engineering",
+  "Architectural Engineering and Construction Management",
+  "Architecture and City Design Department",
+  "Civil and Environmental Engineering"
+];
 
-  "Building 63":{
-    departments:[
-      "Mechanical Engineering",
-      "Materials Science and Engineering"
-    ]
-  },
-
-  "Building 3":{
-    departments:["Civil and Environmental Engineering"]
-  },
-
-  "Building 5":{
-    departments:["Mathematics"]
-  },
-
-  "Building 22":{
-    departments:[
-      "Control and Instrumentation Engineering",
-      "Computer Engineering",
-      "Industrial and Systems Engineering",
-      "Information and Computer Science"
-    ]
-  },
-
-  "Building 59":{
-    departments:["Electrical Engineering"]
-  },
-
-  "Building 75":{
-    departments:["Aerospace Engineering"]
-  },
-
-  "Building 76":{
-    departments:[
-      "Geosciences",
-      "Petroleum Engineering"
-    ]
-  },
-
-  "Building 78":{
-    departments:[
-      "Center for Integrative Petroleum Research",
-      "Geosciences",
-      "Petroleum Engineering"
-    ]
-  }
-};
+const buildingNumbers = [
+  "Building 3","Building 4","Building 5","Building 6",
+  "Building 7","Building 15","Building 16","Building 19",
+  "Building 22","Building 59","Building 63","Building 75",
+  "Building 76","Building 78"
+];
+  
   
 const savedLabs = localStorage.getItem("ehsLaboratories");
 
@@ -689,11 +670,30 @@ function showAddForm(){
       <label>Laboratory Name</label>
       <input id="addName">
 
-      <label>Department</label>
-      <input id="addDepartment">
+   <label>College</label>
+<select id="addCollege">
+  <option value="">Select College</option>
+  ${colleges.map(college =>
+    `<option value="${college}">${college}</option>`
+  ).join("")}
+</select>
 
-      <label>Building</label>
-      <input id="addBuilding">
+<label>Department</label>
+<select id="addDepartment">
+  <option value="">Select Department</option>
+  ${departments.map(department =>
+    `<option value="${department}">${department}</option>`
+  ).join("")}
+</select>
+
+<label>Building</label>
+<select id="addBuilding">
+  <option value="">Select Building</option>
+  ${buildingNumbers.map(building =>
+    `<option value="${building}">${building}</option>`
+  ).join("")}
+</select>
+
 
       <label>Status</label>
      <select id="addStatus">
@@ -728,6 +728,7 @@ function addLaboratory(){
   }
 
   labs[name] = {
+    college:document.getElementById("addCollege").value,
     department:document.getElementById("addDepartment").value,
     location:document.getElementById("addBuilding").value,
     status:document.getElementById("addStatus").value,
@@ -738,6 +739,7 @@ function addLaboratory(){
   };
 
   localStorage.setItem("ehsLaboratories",JSON.stringify(labs));
+
   alert("Laboratory added successfully.");
   administration();
 }
@@ -771,11 +773,36 @@ function loadEditForm(){
     <label>Laboratory Name</label>
     <input id="editName" value="${name}">
 
-    <label>Department</label>
-    <input id="editDepartment" value="${lab.department}">
+    <label>College</label>
+<select id="editCollege">
+  ${colleges.map(college => `
+    <option value="${college}"
+      ${lab.college === college ? "selected" : ""}>
+      ${college}
+    </option>
+  `).join("")}
+</select>
 
-    <label>Building</label>
-    <input id="editBuilding" value="${lab.location}">
+<label>Department</label>
+<select id="editDepartment">
+  ${departments.map(department => `
+    <option value="${department}"
+      ${lab.department === department ? "selected" : ""}>
+      ${department}
+    </option>
+  `).join("")}
+</select>
+
+<label>Building</label>
+<select id="editBuilding">
+  ${buildingNumbers.map(building => `
+    <option value="${building}"
+      ${lab.location === building ? "selected" : ""}>
+      ${building}
+    </option>
+  `).join("")}
+</select>
+
 <label>Status</label>
 
 <select id="editStatus">
@@ -805,32 +832,17 @@ function loadEditForm(){
   `;
 }
 
-function saveEditedLaboratory(oldName){
-  const newName = document.getElementById("editName").value.trim();
-
-  if(!newName){
-    alert("Laboratory name is required.");
-    return;
-  }
-
-  if(newName !== oldName){
-    delete labs[oldName];
-  }
-
-  labs[newName] = {
-    department:document.getElementById("editDepartment").value,
-    location:document.getElementById("editBuilding").value,
-    status:document.getElementById("editStatus").value,
-    hazards:document.getElementById("editHazards").value,
-    ppe:document.getElementById("editPpe").value,
-    equipment:document.getElementById("editEquipment").value,
-    contact:document.getElementById("editContact").value
-  };
-
-  localStorage.setItem("ehsLaboratories",JSON.stringify(labs));
-  alert("Laboratory updated successfully.");
-  administration();
-}
+labs[newName] = {
+  college:document.getElementById("editCollege").value,
+  department:document.getElementById("editDepartment").value,
+  location:document.getElementById("editBuilding").value,
+  status:document.getElementById("editStatus").value,
+  hazards:document.getElementById("editHazards").value,
+  ppe:document.getElementById("editPpe").value,
+  equipment:document.getElementById("editEquipment").value,
+  contact:document.getElementById("editContact").value
+};
+  
 
 function simplePage(title,description,content){
   main.innerHTML = `
