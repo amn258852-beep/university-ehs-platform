@@ -190,7 +190,7 @@ let labs = {
 
   "Materials Lab 310": {
     department:"Materials Science and Engineering",
-    location:"Building 68",
+    location:"Building 63",
     status:"Incident Under Review",
     hazards:"Machinery, noise, dust, heated materials",
     ppe:"Safety glasses, safety shoes, hearing protection",
@@ -215,7 +215,7 @@ building:"Building 4",
     {
   id:"INC-002",
   title:"Equipment Damage",
-building:"Building 68",
+building:"Building 63",
       department:"Materials Engineering Department",
   laboratory:"Materials Lab 310",
   severity:"Low",
@@ -274,7 +274,7 @@ const buildings = {
     departments:["Electrical Engineering"]
   },
 
-  "Building 68": {
+  "Building 63": {
     departments:[
       "Mechanical Engineering",
       "Materials Science and Engineering"
@@ -374,8 +374,8 @@ function mapHtml(){
     .filter(lab => lab.location === "Building 4")
     .length;
 
-  const building68Count = Object.values(labs)
-    .filter(lab => lab.location === "Building 68")
+  const building63Count = Object.values(labs)
+    .filter(lab => lab.location === "Building 63")
     .length;
 
   const building7Count = Object.values(labs)
@@ -390,9 +390,9 @@ function mapHtml(){
         <span class="dot green"></span>${building4Count} laboratories
       </div>
 
-      <div class="building two" data-building="Building 68">
-        Building 68<br>
-        <span class="dot orange"></span>${building68Count} laboratories
+      <div class="building two" data-building="Building 63">
+        Building 63<br>
+        <span class="dot orange"></span>${building63Count} laboratories
       </div>
 
       <div class="building three" data-building="Building 7">
