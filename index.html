@@ -832,16 +832,45 @@ function loadEditForm(){
   `;
 }
 
-labs[newName] = {
-  college:document.getElementById("editCollege").value,
-  department:document.getElementById("editDepartment").value,
-  location:document.getElementById("editBuilding").value,
-  status:document.getElementById("editStatus").value,
-  hazards:document.getElementById("editHazards").value,
-  ppe:document.getElementById("editPpe").value,
-  equipment:document.getElementById("editEquipment").value,
-  contact:document.getElementById("editContact").value
-};
+function saveEditedLaboratory(oldName){
+
+  const newName =
+    document.getElementById("editName").value.trim();
+
+  if(!newName){
+    alert("Laboratory name is required.");
+    return;
+  }
+
+  if(newName !== oldName && labs[newName]){
+    alert("A laboratory with this name already exists.");
+    return;
+  }
+
+  if(newName !== oldName){
+    delete labs[oldName];
+  }
+
+  labs[newName] = {
+    college:document.getElementById("editCollege").value,
+    department:document.getElementById("editDepartment").value,
+    location:document.getElementById("editBuilding").value,
+    status:document.getElementById("editStatus").value,
+    hazards:document.getElementById("editHazards").value,
+    ppe:document.getElementById("editPpe").value,
+    equipment:document.getElementById("editEquipment").value,
+    contact:document.getElementById("editContact").value
+  };
+
+  localStorage.setItem(
+    "ehsLaboratories",
+    JSON.stringify(labs)
+  );
+
+  alert("Laboratory updated successfully.");
+  administration();
+}
+  
   
 
 function simplePage(title,description,content){
