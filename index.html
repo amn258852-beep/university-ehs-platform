@@ -170,7 +170,14 @@ main{flex:1;padding:30px;max-width:1500px}
 let labs = {
   "Chemistry Lab 204": {
     department:"Chemistry Department",
-    location:"Science Building",
+   // Chemistry Lab 204
+location:"Building 4",
+
+// Biology Lab 105
+location:"Building 7",
+
+// Materials Lab 310
+location:"Building 68",
     status:"Normal",
     hazards:"Chemical substances, compressed gases, hot equipment",
     ppe:"Safety glasses, laboratory coat, closed shoes, suitable gloves",
@@ -180,7 +187,14 @@ let labs = {
 
   "Biology Lab 105": {
     department:"Biology Department",
-    location:"Science Building",
+    // Chemistry Lab 204
+location:"Building 4",
+
+// Biology Lab 105
+location:"Building 7",
+
+// Materials Lab 310
+location:"Building 68",
     status:"Normal",
     hazards:"Biological materials, sharps, laboratory chemicals",
     ppe:"Laboratory coat, gloves, safety glasses",
@@ -203,7 +217,7 @@ const incidents = [
   {
     id:"INC-001",
     title:"Minor Chemical Spill",
-    building:"Science Building",
+building:"Building 4",
     department:"Chemistry Department",
     laboratory:"Chemistry Lab 204",
     severity:"Medium",
@@ -215,8 +229,8 @@ const incidents = [
     {
   id:"INC-002",
   title:"Equipment Damage",
-  building:"Engineering Building",
-  department:"Materials Engineering Department",
+building:"Building 68",
+      department:"Materials Engineering Department",
   laboratory:"Materials Lab 310",
   severity:"Low",
   status:"Incident Under Review",
@@ -226,31 +240,78 @@ const incidents = [
 ];
 
 const buildings = {
-  "Science Building": {
-    location:"Main Science Campus",
-    status:"Normal",
-    hazards:"Chemical laboratories, biological materials, compressed gases",
-    equipment:"Fire extinguishers, eyewash stations, emergency showers",
-    contact:"EHS Laboratory Safety Specialist",
-    departments:["Chemistry Department","Biology Department"]
+  "Building 3": {
+    departments:["Civil and Environmental Engineering"]
   },
 
-  "Engineering Building": {
-    location:"Engineering Campus",
-    status:"Attention Required",
-    hazards:"Machinery, noise, dust, hot work, workshops",
-    equipment:"First-aid kits, emergency stops, fire extinguishers",
-    contact:"EHS Occupational Safety Specialist",
-    departments:["Materials Engineering Department"]
+  "Building 4": {
+    departments:["Chemistry"]
   },
 
-  "Research Complex": {
-    location:"Research Campus",
-    status:"Normal",
-    hazards:"Research chemicals, specialized equipment, biological materials",
-    equipment:"Spill kits, emergency showers, eyewash stations",
-    contact:"EHS Research Safety Specialist",
-    departments:["Research and Innovation Department"]
+  "Building 5": {
+    departments:["Mathematics"]
+  },
+
+  "Building 6": {
+    departments:["Physics"]
+  },
+
+  "Building 7": {
+    departments:["Physics","Bioengineering"]
+  },
+
+  "Building 15": {
+    departments:["Center for Integrative Petroleum Research"]
+  },
+
+  "Building 16": {
+    departments:["Chemical Engineering"]
+  },
+
+  "Building 19": {
+    departments:[
+      "Architectural Engineering and Construction Management",
+      "Architecture and City Design Department"
+    ]
+  },
+
+  "Building 22": {
+    departments:[
+      "Control and Instrumentation Engineering",
+      "Computer Engineering",
+      "Industrial and Systems Engineering",
+      "Information and Computer Science"
+    ]
+  },
+
+  "Building 59": {
+    departments:["Electrical Engineering"]
+  },
+
+  "Building 68": {
+    departments:[
+      "Mechanical Engineering",
+      "Materials Science and Engineering"
+    ]
+  },
+
+  "Building 75": {
+    departments:["Aerospace Engineering"]
+  },
+
+  "Building 76": {
+    departments:[
+      "Geosciences",
+      "Petroleum Engineering"
+    ]
+  },
+
+  "Building 78": {
+    departments:[
+      "Center for Integrative Petroleum Research",
+      "Geosciences",
+      "Petroleum Engineering"
+    ]
   }
 };
 
