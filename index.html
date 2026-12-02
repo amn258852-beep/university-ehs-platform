@@ -169,8 +169,9 @@ main{flex:1;padding:30px;max-width:1500px}
 <script>
 let labs = {
   "Chemistry Lab 204": {
-    department:"Chemistry Department",
-    location:"Science Building",
+    college:"College of Chemicals and Materials",
+    department:"Chemistry",
+    location:"Building 4",
     status:"Normal",
     hazards:"Chemical substances, compressed gases, hot equipment",
     ppe:"Safety glasses, laboratory coat, closed shoes, suitable gloves",
@@ -179,8 +180,9 @@ let labs = {
   },
 
   "Biology Lab 105": {
-    department:"Biology Department",
-    location:"Science Building",
+    college:"College of Chemicals and Materials",
+    department:"Bioengineering",
+    location:"Building 7",
     status:"Normal",
     hazards:"Biological materials, sharps, laboratory chemicals",
     ppe:"Laboratory coat, gloves, safety glasses",
@@ -189,8 +191,9 @@ let labs = {
   },
 
   "Materials Lab 310": {
-    department:"Materials Engineering Department",
-    location:"Engineering Building",
+    college:"College of Chemicals and Materials",
+    department:"Materials Science and Engineering",
+    location:"Building 63",
     status:"Incident Under Review",
     hazards:"Machinery, noise, dust, heated materials",
     ppe:"Safety glasses, safety shoes, hearing protection",
@@ -198,7 +201,7 @@ let labs = {
     contact:"Laboratory Safety Specialist"
   }
 };
-
+  
 const incidents = [
   {
     id:"INC-001",
@@ -215,9 +218,9 @@ const incidents = [
     {
   id:"INC-002",
   title:"Equipment Damage",
-  building:"Engineering Building",
-  department:"Materials Engineering Department",
-  laboratory:"Materials Lab 310",
+ building:"Building 63",
+department:"Materials Science and Engineering",
+laboratory:"Materials Lab 310",
   severity:"Low",
   status:"Incident Under Review",
   date:"2026-11-18",
@@ -226,34 +229,62 @@ const incidents = [
 ];
 
 const buildings = {
-  "Science Building": {
-    location:"Main Science Campus",
-    status:"Normal",
-    hazards:"Chemical laboratories, biological materials, compressed gases",
-    equipment:"Fire extinguishers, eyewash stations, emergency showers",
-    contact:"EHS Laboratory Safety Specialist",
-    departments:["Chemistry Department","Biology Department"]
+  "Building 4":{
+    departments:["Chemistry"]
   },
 
-  "Engineering Building": {
-    location:"Engineering Campus",
-    status:"Attention Required",
-    hazards:"Machinery, noise, dust, hot work, workshops",
-    equipment:"First-aid kits, emergency stops, fire extinguishers",
-    contact:"EHS Occupational Safety Specialist",
-    departments:["Materials Engineering Department"]
+  "Building 7":{
+    departments:["Physics","Bioengineering"]
   },
 
-  "Research Complex": {
-    location:"Research Campus",
-    status:"Normal",
-    hazards:"Research chemicals, specialized equipment, biological materials",
-    equipment:"Spill kits, emergency showers, eyewash stations",
-    contact:"EHS Research Safety Specialist",
-    departments:["Research and Innovation Department"]
+  "Building 63":{
+    departments:[
+      "Mechanical Engineering",
+      "Materials Science and Engineering"
+    ]
+  },
+
+  "Building 3":{
+    departments:["Civil and Environmental Engineering"]
+  },
+
+  "Building 5":{
+    departments:["Mathematics"]
+  },
+
+  "Building 22":{
+    departments:[
+      "Control and Instrumentation Engineering",
+      "Computer Engineering",
+      "Industrial and Systems Engineering",
+      "Information and Computer Science"
+    ]
+  },
+
+  "Building 59":{
+    departments:["Electrical Engineering"]
+  },
+
+  "Building 75":{
+    departments:["Aerospace Engineering"]
+  },
+
+  "Building 76":{
+    departments:[
+      "Geosciences",
+      "Petroleum Engineering"
+    ]
+  },
+
+  "Building 78":{
+    departments:[
+      "Center for Integrative Petroleum Research",
+      "Geosciences",
+      "Petroleum Engineering"
+    ]
   }
 };
-
+  
 const savedLabs = localStorage.getItem("ehsLaboratories");
 
 if(savedLabs){
@@ -323,40 +354,31 @@ function dashboard(){
 }
 
 function mapHtml(){
-  const scienceCount = Object.values(labs)
-    .filter(lab => lab.location === "Science Building")
-    .length;
+  const building4Count = Object.values(labs)
+    .filter(lab => lab.location === "Building 4").length;
 
-  const engineeringCount = Object.values(labs)
-    .filter(lab => lab.location === "Engineering Building")
-    .length;
+  const building63Count = Object.values(labs)
+    .filter(lab => lab.location === "Building 63").length;
 
-  const researchCount = Object.values(labs)
-    .filter(lab => lab.location === "Research Complex")
-    .length;
+  const building7Count = Object.values(labs)
+    .filter(lab => lab.location === "Building 7").length;
 
   return `
     <div class="map">
-      <div class="building one" data-building="Science Building">
-        Science Building<br>
-        <span class="dot green"></span>${scienceCount} laboratories
+      <div class="building one" data-building="Building 4">
+        Building 4<br>
+        <span class="dot green"></span>${building4Count} laboratories
       </div>
 
-      <div class="building two" data-building="Engineering Building">
-        Engineering Building<br>
-        <span class="dot orange"></span>${engineeringCount} laboratories
+      <div class="building two" data-building="Building 63">
+        Building 63<br>
+        <span class="dot orange"></span>${building63Count} laboratories
       </div>
 
-      <div class="building three" data-building="Research Complex">
-        Research Complex<br>
-        <span class="dot green"></span>${researchCount} laboratories
+      <div class="building three" data-building="Building 7">
+        Building 7<br>
+        <span class="dot green"></span>${building7Count} laboratories
       </div>
-    </div>
-
-    <div class="map-legend">
-      <span><span class="dot green"></span>Normal</span>
-      <span><span class="dot orange"></span>Attention</span>
-      <span><span class="dot red"></span>High risk</span>
     </div>
   `;
 }
