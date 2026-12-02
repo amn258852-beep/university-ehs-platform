@@ -776,12 +776,16 @@ function loadEditForm(){
 
     <label>Building</label>
     <input id="editBuilding" value="${lab.location}">
+<label>Status</label>
 
 <select id="editStatus">
   <option ${lab.status==="Normal"?"selected":""}>Normal</option>
-  <option ${lab.status==="Pending - Review"?"selected":""}>Pending - Review</option>
+  <option ${lab.status==="Incident Under Review"?"selected":""}>
+    Incident Under Review
+  </option>
   <option ${lab.status==="Closed"?"selected":""}>Closed</option>
 </select>
+
 
     <label>Main Hazards</label>
     <textarea id="editHazards">${lab.hazards}</textarea>
