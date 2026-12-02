@@ -169,15 +169,8 @@ main{flex:1;padding:30px;max-width:1500px}
 <script>
 let labs = {
   "Chemistry Lab 204": {
-    department:"Chemistry Department",
-   // Chemistry Lab 204
-location:"Building 4",
-
-// Biology Lab 105
-location:"Building 7",
-
-// Materials Lab 310
-location:"Building 68",
+    department:"Chemistry",
+    location:"Building 4",
     status:"Normal",
     hazards:"Chemical substances, compressed gases, hot equipment",
     ppe:"Safety glasses, laboratory coat, closed shoes, suitable gloves",
@@ -186,15 +179,8 @@ location:"Building 68",
   },
 
   "Biology Lab 105": {
-    department:"Biology Department",
-    // Chemistry Lab 204
-location:"Building 4",
-
-// Biology Lab 105
-location:"Building 7",
-
-// Materials Lab 310
-location:"Building 68",
+    department:"Bioengineering",
+    location:"Building 7",
     status:"Normal",
     hazards:"Biological materials, sharps, laboratory chemicals",
     ppe:"Laboratory coat, gloves, safety glasses",
@@ -203,8 +189,8 @@ location:"Building 68",
   },
 
   "Materials Lab 310": {
-    department:"Materials Engineering Department",
-    location:"Engineering Building",
+    department:"Materials Science and Engineering",
+    location:"Building 68",
     status:"Incident Under Review",
     hazards:"Machinery, noise, dust, heated materials",
     ppe:"Safety glasses, safety shoes, hearing protection",
@@ -616,21 +602,27 @@ function openProfile(name,data){
 function buildingProfile(name){
   const building = buildings[name];
 
+  if(!building){
+    main.innerHTML = `
+      <section class="panel">
+        <p>Building information is not available.</p>
+        <button onclick="mapPage()">← Back to Map</button>
+      </section>
+    `;
+    return;
+  }
+
+  const buildingLabs = Object.entries(labs)
+    .filter(([,lab]) => lab.location === name);
+
   main.innerHTML = `
     <section class="welcome">
       <button onclick="mapPage()">← Back to Map</button>
       <h2 style="margin-top:20px">${name}</h2>
-      <p>${building.location} • ${building.status}</p>
+      <p>Departments, laboratories, and incidents associated with this building.</p>
     </section>
 
     <section class="panel">
-      <h3>Building Safety Profile</h3>
-      <p>
-        Hazards: ${building.hazards}<br>
-        Emergency equipment: ${building.equipment}<br>
-        Contact: ${building.contact}
-      </p>
-
       <h3>Departments in this Building</h3>
 
       ${building.departments.map(department => `
@@ -640,6 +632,28 @@ function buildingProfile(name){
           <div>›</div>
         </div>
       `).join("")}
+    </section>
+
+    <section class="panel">
+      <h3>Laboratories in this Building</h3>
+
+      ${
+        buildingLabs.length
+        ? buildingLabs.map(([labName,lab]) => `
+            <div class="lab-row"
+                 onclick="openProfile('${labName}',labs['${labName}'])">
+              <div>
+                <div class="lab-name">${labName}</div>
+                <div class="lab-location">${lab.department}</div>
+              </div>
+
+              <span class="status ${
+                lab.status === "Normal" ? "normal" : "attention"
+              }">${lab.status}</span>
+            </div>
+          `).join("")
+        : "<p>No laboratories have been added to this building yet.</p>"
+      }
     </section>
   `;
 }
