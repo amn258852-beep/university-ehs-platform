@@ -169,6 +169,7 @@ main{flex:1;padding:30px;max-width:1500px}
 <script>
 let labs = {
   "Chemistry Lab 204": {
+    college:"College of Chemicals and Materials",
     department:"Chemistry",
     location:"Building 4",
     status:"Normal",
@@ -179,6 +180,7 @@ let labs = {
   },
 
   "Biology Lab 105": {
+    college:"College of Chemicals and Materials",
     department:"Bioengineering",
     location:"Building 7",
     status:"Normal",
@@ -189,6 +191,7 @@ let labs = {
   },
 
   "Materials Lab 310": {
+    college:"College of Chemicals and Materials",
     department:"Materials Science and Engineering",
     location:"Building 63",
     status:"Incident Under Review",
@@ -198,7 +201,7 @@ let labs = {
     contact:"Laboratory Safety Specialist"
   }
 };
-
+  
 const incidents = [
   {
     id:"INC-001",
@@ -225,81 +228,53 @@ building:"Building 63",
 }
 ];
 
-const buildings = {
-  "Building 3": {
-    departments:["Civil and Environmental Engineering"]
-  },
+const colleges = [
+  "College of Engineering & Physics",
+  "College of Computing and Mathematics",
+  "College of Petroleum Engineering & Geosciences",
+  "College of Chemicals and Materials",
+  "College of Design and Built Environment"
+];
 
-  "Building 4": {
-    departments:["Chemistry"]
-  },
+const departments = [
+  "Aerospace Engineering",
+  "Control and Instrumentation Engineering",
+  "Electrical Engineering",
+  "Mechanical Engineering",
+  "Physics",
+  "Computer Engineering",
+  "Industrial and Systems Engineering",
+  "Information and Computer Science",
+  "Mathematics",
+  "Center for Integrative Petroleum Research",
+  "Geosciences",
+  "Petroleum Engineering",
+  "Bioengineering",
+  "Chemical Engineering",
+  "Chemistry",
+  "Materials Science and Engineering",
+  "Architectural Engineering and Construction Management",
+  "Architecture and City Design Department",
+  "Civil and Environmental Engineering"
+];
 
-  "Building 5": {
-    departments:["Mathematics"]
-  },
-
-  "Building 6": {
-    departments:["Physics"]
-  },
-
-  "Building 7": {
-    departments:["Physics","Bioengineering"]
-  },
-
-  "Building 15": {
-    departments:["Center for Integrative Petroleum Research"]
-  },
-
-  "Building 16": {
-    departments:["Chemical Engineering"]
-  },
-
-  "Building 19": {
-    departments:[
-      "Architectural Engineering and Construction Management",
-      "Architecture and City Design Department"
-    ]
-  },
-
-  "Building 22": {
-    departments:[
-      "Control and Instrumentation Engineering",
-      "Computer Engineering",
-      "Industrial and Systems Engineering",
-      "Information and Computer Science"
-    ]
-  },
-
-  "Building 59": {
-    departments:["Electrical Engineering"]
-  },
-
-  "Building 63": {
-    departments:[
-      "Mechanical Engineering",
-      "Materials Science and Engineering"
-    ]
-  },
-
-  "Building 75": {
-    departments:["Aerospace Engineering"]
-  },
-
-  "Building 76": {
-    departments:[
-      "Geosciences",
-      "Petroleum Engineering"
-    ]
-  },
-
-  "Building 78": {
-    departments:[
-      "Center for Integrative Petroleum Research",
-      "Geosciences",
-      "Petroleum Engineering"
-    ]
-  }
-};
+const buildingNumbers = [
+  "Building 3",
+  "Building 4",
+  "Building 5",
+  "Building 6",
+  "Building 7",
+  "Building 15",
+  "Building 16",
+  "Building 19",
+  "Building 22",
+  "Building 59",
+  "Building 63",
+  "Building 75",
+  "Building 76",
+  "Building 78"
+];
+  
 
 const savedLabs = localStorage.getItem("ehsLaboratories");
 
@@ -744,11 +719,29 @@ function showAddForm(){
       <label>Laboratory Name</label>
       <input id="addName">
 
-      <label>Department</label>
-      <input id="addDepartment">
+      <label>College</label>
+<select id="addCollege">
+  <option value="">Select College</option>
+  ${colleges.map(college =>
+    `<option value="${college}">${college}</option>`
+  ).join("")}
+</select>
 
-      <label>Building</label>
-      <input id="addBuilding">
+<label>Department</label>
+<select id="addDepartment">
+  <option value="">Select Department</option>
+  ${departments.map(department =>
+    `<option value="${department}">${department}</option>`
+  ).join("")}
+</select>
+
+<label>Building</label>
+<select id="addBuilding">
+  <option value="">Select Building</option>
+  ${buildingNumbers.map(building =>
+    `<option value="${building}">${building}</option>`
+  ).join("")}
+</select>
 
       <label>Status</label>
      <select id="addStatus">
@@ -783,8 +776,10 @@ function addLaboratory(){
   }
 
   labs[name] = {
-    department:document.getElementById("addDepartment").value,
-    location:document.getElementById("addBuilding").value,
+    labs[name] = {
+  college:document.getElementById("addCollege").value,
+  department:document.getElementById("addDepartment").value,
+  location:document.getElementById("addBuilding").value,
     status:document.getElementById("addStatus").value,
     hazards:document.getElementById("addHazards").value,
     ppe:document.getElementById("addPpe").value,
@@ -826,11 +821,35 @@ function loadEditForm(){
     <label>Laboratory Name</label>
     <input id="editName" value="${name}">
 
-    <label>Department</label>
-    <input id="editDepartment" value="${lab.department}">
+    <label>College</label>
+<select id="editCollege">
+  ${colleges.map(college => `
+    <option value="${college}"
+      ${lab.college === college ? "selected" : ""}>
+      ${college}
+    </option>
+  `).join("")}
+</select>
 
-    <label>Building</label>
-    <input id="editBuilding" value="${lab.location}">
+<label>Department</label>
+<select id="editDepartment">
+  ${departments.map(department => `
+    <option value="${department}"
+      ${lab.department === department ? "selected" : ""}>
+      ${department}
+    </option>
+  `).join("")}
+</select>
+
+<label>Building</label>
+<select id="editBuilding">
+  ${buildingNumbers.map(building => `
+    <option value="${building}"
+      ${lab.location === building ? "selected" : ""}>
+      ${building}
+    </option>
+  `).join("")}
+</select>
 
 <select id="editStatus">
   <option ${lab.status==="Normal"?"selected":""}>Normal</option>
@@ -869,8 +888,9 @@ function saveEditedLaboratory(oldName){
   }
 
   labs[newName] = {
-    department:document.getElementById("editDepartment").value,
-    location:document.getElementById("editBuilding").value,
+  college:document.getElementById("editCollege").value,
+  department:document.getElementById("editDepartment").value,
+  location:document.getElementById("editBuilding").value,
     status:document.getElementById("editStatus").value,
     hazards:document.getElementById("editHazards").value,
     ppe:document.getElementById("editPpe").value,
