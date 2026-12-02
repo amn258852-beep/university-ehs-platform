@@ -949,9 +949,14 @@ function assistantAnswer(type){
 }
 
 function bindInteractions(){
+
   document.querySelectorAll("[data-lab]").forEach(item => {
-    item.onclick = () =>
-      openProfile(item.dataset.lab,labs[item.dataset.lab]);
+    item.onclick = () => {
+      openProfile(
+        item.dataset.lab,
+        labs[item.dataset.lab]
+      );
+    };
   });
 
   document.querySelectorAll("[data-building]").forEach(item => {
@@ -960,6 +965,7 @@ function bindInteractions(){
       buildingProfile(item.dataset.building);
     };
   });
+
 }
 
 document.getElementById("closeModal").onclick = () => {
