@@ -169,9 +169,8 @@ main{flex:1;padding:30px;max-width:1500px}
 <script>
 let labs = {
   "Chemistry Lab 204": {
-    college:"College of Chemicals and Materials",
-    department:"Chemistry",
-    location:"Building 4",
+    department:"Chemistry Department",
+    location:"Science Building",
     status:"Normal",
     hazards:"Chemical substances, compressed gases, hot equipment",
     ppe:"Safety glasses, laboratory coat, closed shoes, suitable gloves",
@@ -180,9 +179,8 @@ let labs = {
   },
 
   "Biology Lab 105": {
-    college:"College of Chemicals and Materials",
-    department:"Bioengineering",
-    location:"Building 7",
+    department:"Biology Department",
+    location:"Science Building",
     status:"Normal",
     hazards:"Biological materials, sharps, laboratory chemicals",
     ppe:"Laboratory coat, gloves, safety glasses",
@@ -191,9 +189,8 @@ let labs = {
   },
 
   "Materials Lab 310": {
-    college:"College of Chemicals and Materials",
-    department:"Materials Science and Engineering",
-    location:"Building 63",
+    department:"Materials Engineering Department",
+    location:"Engineering Building",
     status:"Incident Under Review",
     hazards:"Machinery, noise, dust, heated materials",
     ppe:"Safety glasses, safety shoes, hearing protection",
@@ -201,12 +198,12 @@ let labs = {
     contact:"Laboratory Safety Specialist"
   }
 };
-  
+
 const incidents = [
   {
     id:"INC-001",
     title:"Minor Chemical Spill",
-building:"Building 4",
+    building:"Science Building",
     department:"Chemistry Department",
     laboratory:"Chemistry Lab 204",
     severity:"Medium",
@@ -218,8 +215,8 @@ building:"Building 4",
     {
   id:"INC-002",
   title:"Equipment Damage",
-building:"Building 63",
-      department:"Materials Engineering Department",
+  building:"Engineering Building",
+  department:"Materials Engineering Department",
   laboratory:"Materials Lab 310",
   severity:"Low",
   status:"Incident Under Review",
@@ -228,128 +225,35 @@ building:"Building 63",
 }
 ];
 
-const colleges = [
-  "College of Engineering & Physics",
-  "College of Computing and Mathematics",
-  "College of Petroleum Engineering & Geosciences",
-  "College of Chemicals and Materials",
-  "College of Design and Built Environment"
-];
-
-const departments = [
-  "Aerospace Engineering",
-  "Control and Instrumentation Engineering",
-  "Electrical Engineering",
-  "Mechanical Engineering",
-  "Physics",
-  "Computer Engineering",
-  "Industrial and Systems Engineering",
-  "Information and Computer Science",
-  "Mathematics",
-  "Center for Integrative Petroleum Research",
-  "Geosciences",
-  "Petroleum Engineering",
-  "Bioengineering",
-  "Chemical Engineering",
-  "Chemistry",
-  "Materials Science and Engineering",
-  "Architectural Engineering and Construction Management",
-  "Architecture and City Design Department",
-  "Civil and Environmental Engineering"
-];
-
-const buildingNumbers = [
-  "Building 3",
-  "Building 4",
-  "Building 5",
-  "Building 6",
-  "Building 7",
-  "Building 15",
-  "Building 16",
-  "Building 19",
-  "Building 22",
-  "Building 59",
-  "Building 63",
-  "Building 75",
-  "Building 76",
-  "Building 78"
-];
-  
 const buildings = {
-  "Building 4": {
-    departments:["Chemistry"]
+  "Science Building": {
+    location:"Main Science Campus",
+    status:"Normal",
+    hazards:"Chemical laboratories, biological materials, compressed gases",
+    equipment:"Fire extinguishers, eyewash stations, emergency showers",
+    contact:"EHS Laboratory Safety Specialist",
+    departments:["Chemistry Department","Biology Department"]
   },
 
-  "Building 7": {
-    departments:["Physics","Bioengineering"]
+  "Engineering Building": {
+    location:"Engineering Campus",
+    status:"Attention Required",
+    hazards:"Machinery, noise, dust, hot work, workshops",
+    equipment:"First-aid kits, emergency stops, fire extinguishers",
+    contact:"EHS Occupational Safety Specialist",
+    departments:["Materials Engineering Department"]
   },
 
-  "Building 63": {
-    departments:[
-      "Mechanical Engineering",
-      "Materials Science and Engineering"
-    ]
-  },
-
-  "Building 3": {
-    departments:["Civil and Environmental Engineering"]
-  },
-
-  "Building 5": {
-    departments:["Mathematics"]
-  },
-
-  "Building 6": {
-    departments:["Physics"]
-  },
-
-  "Building 15": {
-    departments:["Center for Integrative Petroleum Research"]
-  },
-
-  "Building 16": {
-    departments:["Chemical Engineering"]
-  },
-
-  "Building 19": {
-    departments:[
-      "Architectural Engineering and Construction Management",
-      "Architecture and City Design Department"
-    ]
-  },
-
-  "Building 22": {
-    departments:[
-      "Control and Instrumentation Engineering",
-      "Computer Engineering",
-      "Industrial and Systems Engineering",
-      "Information and Computer Science"
-    ]
-  },
-
-  "Building 59": {
-    departments:["Electrical Engineering"]
-  },
-
-  "Building 75": {
-    departments:["Aerospace Engineering"]
-  },
-
-  "Building 76": {
-    departments:[
-      "Geosciences",
-      "Petroleum Engineering"
-    ]
-  },
-
-  "Building 78": {
-    departments:[
-      "Center for Integrative Petroleum Research",
-      "Geosciences",
-      "Petroleum Engineering"
-    ]
+  "Research Complex": {
+    location:"Research Campus",
+    status:"Normal",
+    hazards:"Research chemicals, specialized equipment, biological materials",
+    equipment:"Spill kits, emergency showers, eyewash stations",
+    contact:"EHS Research Safety Specialist",
+    departments:["Research and Innovation Department"]
   }
 };
+
 const savedLabs = localStorage.getItem("ehsLaboratories");
 
 if(savedLabs){
@@ -419,36 +323,34 @@ function dashboard(){
 }
 
 function mapHtml(){
-  const building4Count = Object.values(labs)
-    .filter(lab => lab.location === "Building 4")
+  const scienceCount = Object.values(labs)
+    .filter(lab => lab.location === "Science Building")
     .length;
 
-  const building63Count = Object.values(labs)
-    .filter(lab => lab.location === "Building 63")
+  const engineeringCount = Object.values(labs)
+    .filter(lab => lab.location === "Engineering Building")
     .length;
 
-  const building7Count = Object.values(labs)
-    .filter(lab => lab.location === "Building 7")
+  const researchCount = Object.values(labs)
+    .filter(lab => lab.location === "Research Complex")
     .length;
 
   return `
     <div class="map">
-
-      <div class="building one" data-building="Building 4">
-        Building 4<br>
-        <span class="dot green"></span>${building4Count} laboratories
+      <div class="building one" data-building="Science Building">
+        Science Building<br>
+        <span class="dot green"></span>${scienceCount} laboratories
       </div>
 
-      <div class="building two" data-building="Building 63">
-        Building 63<br>
-        <span class="dot orange"></span>${building63Count} laboratories
+      <div class="building two" data-building="Engineering Building">
+        Engineering Building<br>
+        <span class="dot orange"></span>${engineeringCount} laboratories
       </div>
 
-      <div class="building three" data-building="Building 7">
-        Building 7<br>
-        <span class="dot green"></span>${building7Count} laboratories
+      <div class="building three" data-building="Research Complex">
+        Research Complex<br>
+        <span class="dot green"></span>${researchCount} laboratories
       </div>
-
     </div>
 
     <div class="map-legend">
@@ -651,27 +553,21 @@ function openProfile(name,data){
 function buildingProfile(name){
   const building = buildings[name];
 
-  if(!building){
-    main.innerHTML = `
-      <section class="panel">
-        <p>Building information is not available.</p>
-        <button onclick="mapPage()">← Back to Map</button>
-      </section>
-    `;
-    return;
-  }
-
-  const buildingLabs = Object.entries(labs)
-    .filter(([,lab]) => lab.location === name);
-
   main.innerHTML = `
     <section class="welcome">
       <button onclick="mapPage()">← Back to Map</button>
       <h2 style="margin-top:20px">${name}</h2>
-      <p>Departments, laboratories, and incidents associated with this building.</p>
+      <p>${building.location} • ${building.status}</p>
     </section>
 
     <section class="panel">
+      <h3>Building Safety Profile</h3>
+      <p>
+        Hazards: ${building.hazards}<br>
+        Emergency equipment: ${building.equipment}<br>
+        Contact: ${building.contact}
+      </p>
+
       <h3>Departments in this Building</h3>
 
       ${building.departments.map(department => `
@@ -681,28 +577,6 @@ function buildingProfile(name){
           <div>›</div>
         </div>
       `).join("")}
-    </section>
-
-    <section class="panel">
-      <h3>Laboratories in this Building</h3>
-
-      ${
-        buildingLabs.length
-        ? buildingLabs.map(([labName,lab]) => `
-            <div class="lab-row"
-                 onclick="openProfile('${labName}',labs['${labName}'])">
-              <div>
-                <div class="lab-name">${labName}</div>
-                <div class="lab-location">${lab.department}</div>
-              </div>
-
-              <span class="status ${
-                lab.status === "Normal" ? "normal" : "attention"
-              }">${lab.status}</span>
-            </div>
-          `).join("")
-        : "<p>No laboratories have been added to this building yet.</p>"
-      }
     </section>
   `;
 }
@@ -793,29 +667,11 @@ function showAddForm(){
       <label>Laboratory Name</label>
       <input id="addName">
 
-      <label>College</label>
-<select id="addCollege">
-  <option value="">Select College</option>
-  ${colleges.map(college =>
-    `<option value="${college}">${college}</option>`
-  ).join("")}
-</select>
+      <label>Department</label>
+      <input id="addDepartment">
 
-<label>Department</label>
-<select id="addDepartment">
-  <option value="">Select Department</option>
-  ${departments.map(department =>
-    `<option value="${department}">${department}</option>`
-  ).join("")}
-</select>
-
-<label>Building</label>
-<select id="addBuilding">
-  <option value="">Select Building</option>
-  ${buildingNumbers.map(building =>
-    `<option value="${building}">${building}</option>`
-  ).join("")}
-</select>
+      <label>Building</label>
+      <input id="addBuilding">
 
       <label>Status</label>
      <select id="addStatus">
@@ -850,9 +706,8 @@ function addLaboratory(){
   }
 
   labs[name] = {
-  college:document.getElementById("addCollege").value,
-  department:document.getElementById("addDepartment").value,
-  location:document.getElementById("addBuilding").value,
+    department:document.getElementById("addDepartment").value,
+    location:document.getElementById("addBuilding").value,
     status:document.getElementById("addStatus").value,
     hazards:document.getElementById("addHazards").value,
     ppe:document.getElementById("addPpe").value,
@@ -894,35 +749,11 @@ function loadEditForm(){
     <label>Laboratory Name</label>
     <input id="editName" value="${name}">
 
-    <label>College</label>
-<select id="editCollege">
-  ${colleges.map(college => `
-    <option value="${college}"
-      ${lab.college === college ? "selected" : ""}>
-      ${college}
-    </option>
-  `).join("")}
-</select>
+    <label>Department</label>
+    <input id="editDepartment" value="${lab.department}">
 
-<label>Department</label>
-<select id="editDepartment">
-  ${departments.map(department => `
-    <option value="${department}"
-      ${lab.department === department ? "selected" : ""}>
-      ${department}
-    </option>
-  `).join("")}
-</select>
-
-<label>Building</label>
-<select id="editBuilding">
-  ${buildingNumbers.map(building => `
-    <option value="${building}"
-      ${lab.location === building ? "selected" : ""}>
-      ${building}
-    </option>
-  `).join("")}
-</select>
+    <label>Building</label>
+    <input id="editBuilding" value="${lab.location}">
 
 <select id="editStatus">
   <option ${lab.status==="Normal"?"selected":""}>Normal</option>
@@ -961,9 +792,8 @@ function saveEditedLaboratory(oldName){
   }
 
   labs[newName] = {
-  college:document.getElementById("editCollege").value,
-  department:document.getElementById("editDepartment").value,
-  location:document.getElementById("editBuilding").value,
+    department:document.getElementById("editDepartment").value,
+    location:document.getElementById("editBuilding").value,
     status:document.getElementById("editStatus").value,
     hazards:document.getElementById("editHazards").value,
     ppe:document.getElementById("editPpe").value,
@@ -1023,14 +853,9 @@ function assistantAnswer(type){
 }
 
 function bindInteractions(){
-
   document.querySelectorAll("[data-lab]").forEach(item => {
-    item.onclick = () => {
-      openProfile(
-        item.dataset.lab,
-        labs[item.dataset.lab]
-      );
-    };
+    item.onclick = () =>
+      openProfile(item.dataset.lab,labs[item.dataset.lab]);
   });
 
   document.querySelectorAll("[data-building]").forEach(item => {
@@ -1039,7 +864,6 @@ function bindInteractions(){
       buildingProfile(item.dataset.building);
     };
   });
-
 }
 
 document.getElementById("closeModal").onclick = () => {
