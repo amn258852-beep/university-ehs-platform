@@ -374,7 +374,20 @@ const savedLabs = localStorage.getItem("ehsLaboratories");
 if(savedLabs){
   labs = JSON.parse(savedLabs);
 }
+Object.values(labs).forEach(lab => {
+  if(lab.status === "Incident Under Review"){
+    lab.status = "Requires Review";
+  }
 
+  if(lab.status === "Pending - Review"){
+    lab.status = "Requires Review";
+  }
+});
+
+localStorage.setItem(
+  "ehsLaboratories",
+  JSON.stringify(labs)
+);
 const main = document.getElementById("main");
 
 function setActiveNavigation(section){
@@ -797,7 +810,13 @@ function showAddForm(){
     `<option value="${building}">${building}</option>`
   ).join("")}
 </select>
+<label>Status</label>
 
+<select id="addStatus">
+  <option>Normal</option>
+  <option>Requires Review</option>
+  <option>Closed</option>
+</select>
 
       <label>Status</label>
      <select id="addStatus">
@@ -911,9 +930,9 @@ function loadEditForm(){
 
 <select id="editStatus">
   <option ${lab.status==="Normal"?"selected":""}>Normal</option>
-  <option ${lab.status==="Incident Under Review"?"selected":""}>
-    Incident Under Review
-  </option>
+  <option ${lab.status==="Requires Review"?"selected":""}>
+  Requires Review
+</option>
   <option ${lab.status==="Closed"?"selected":""}>Closed</option>
 </select>
 
