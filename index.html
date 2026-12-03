@@ -604,20 +604,29 @@ function incidentRegisterHtml(){
              onclick="showIncident('${incident.id}')">
 
           <div>
-            <strong>${incident.id} — ${incident.title}</strong>
+            <strong>
+              ${incident.id} — ${incident.title}
+            </strong>
 
             <p>
+              <strong>Type:</strong> ${incident.type}<br>
+              <strong>Date:</strong> ${incident.date}<br>
+              <strong>Location:</strong>
               ${incident.building} •
               ${incident.department} •
-              ${incident.laboratory}
+              ${incident.laboratory}<br>
+              <strong>Severity:</strong> ${incident.severity}
             </p>
           </div>
 
           <span class="status ${
-            incident.status === "Closed" ? "normal" : "attention"
+            incident.status === "Closed"
+              ? "normal"
+              : "attention"
           }">
             ${incident.status}
           </span>
+
         </div>
       `).join("")}
     </section>
