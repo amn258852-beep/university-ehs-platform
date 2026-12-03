@@ -65,6 +65,58 @@
   transform:translate(-50%,-50%) scale(1.2);
 }
 
+.campus-map-viewport{
+  width:100%;
+  height:calc(100vh - 150px);
+  min-height:500px;
+  overflow:hidden;
+  position:relative;
+  background:#ffffff;
+  cursor:grab;
+  touch-action:none;
+}
+
+.campus-map-viewport.dragging{
+  cursor:grabbing;
+}
+
+.campus-map-canvas{
+  position:absolute;
+  left:0;
+  top:0;
+  width:1663px;
+  transform-origin:0 0;
+  user-select:none;
+}
+
+.campus-map-image{
+  display:block;
+  width:1663px;
+  height:auto;
+  pointer-events:none;
+  user-select:none;
+}
+
+/* Invisible clickable areas over the numbers */
+.map-building{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:55px;
+  height:45px;
+  border:0;
+  background:transparent;
+  color:transparent;
+  cursor:pointer;
+  z-index:5;
+  box-shadow:none;
+}
+
+.map-building:hover{
+  background:rgba(0,128,140,.18);
+  border:2px solid #087f8c;
+  border-radius:8px;
+}
+
 .map-controls{
   position:absolute;
   top:12px;
@@ -80,8 +132,10 @@
   border:0;
   border-radius:6px;
   background:white;
+  color:#23485c;
   font-size:18px;
   cursor:pointer;
+  box-shadow:0 2px 6px #0004;
 }
 .campus-map-image{
   width:100%;
@@ -114,13 +168,7 @@ main{flex:1;padding:30px;max-width:1500px}
 .card-note{font-size:12px;color:#607d8b;margin-top:7px}
 .content-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}
 .panel h3{margin:0 0 18px}
-.map{
-  height:260px;
-  border-radius:10px;
-  background:#d9e8e5;
-  position:relative;
-  overflow:hidden;
-}
+
 
 .building{
   position:absolute;
@@ -577,8 +625,8 @@ function mapHtml(){
       <button
         class="map-building"
         data-building="${building}"
+        aria-label="${building}"
         style="left:${position.left};top:${position.top};">
-        ${building.replace("Building ","")}
       </button>
     `)
     .join("");
