@@ -6,6 +6,20 @@
 <title>University EHS Platform</title>
 
 <style>
+  .campus-map-viewport{
+  width:100%;
+  height:520px;
+  overflow:hidden;
+  border-radius:12px;
+  background:#dcefe8;
+}
+
+.campus-map-image{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f3f6f8;color:#17324d}
 header{background:#123b5d;color:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center}
@@ -467,31 +481,12 @@ ${incidentRegisterHtml()}
 }
 
 function mapHtml(){
-  const building4Count = Object.values(labs)
-    .filter(lab => lab.location === "Building 4").length;
-
-  const building63Count = Object.values(labs)
-    .filter(lab => lab.location === "Building 63").length;
-
-  const building7Count = Object.values(labs)
-    .filter(lab => lab.location === "Building 7").length;
-
   return `
-    <div class="map">
-      <div class="building one" data-building="Building 4">
-        Building 4<br>
-        <span class="dot green"></span>${building4Count} laboratories
-      </div>
-
-      <div class="building two" data-building="Building 63">
-        Building 63<br>
-        <span class="dot orange"></span>${building63Count} laboratories
-      </div>
-
-      <div class="building three" data-building="Building 7">
-        Building 7<br>
-        <span class="dot green"></span>${building7Count} laboratories
-      </div>
+    <div class="campus-map-viewport">
+      <img
+        src="./kfupm-campus-map.png"
+        alt="KFUPM campus map"
+        class="campus-map-image">
     </div>
   `;
 }
