@@ -44,21 +44,7 @@
   user-select:none;
 }
 
-.map-building{
-  position:absolute;
-  transform:translate(-50%,-50%);
-  width:32px;
-  height:32px;
-  border:2px solid white;
-  border-radius:50%;
-  background:#087f8c;
-  color:white;
-  font-size:11px;
-  font-weight:bold;
-  cursor:pointer;
-  z-index:5;
-  box-shadow:0 2px 6px #0008;
-}
+
 
 .map-building:hover{
   background:#f59e0b;
@@ -101,14 +87,23 @@
 .map-building{
   position:absolute;
   transform:translate(-50%,-50%);
-  width:55px;
-  height:45px;
-  border:0;
-  background:transparent;
-  color:transparent;
+  width:70px;
+  height:52px;
+  border:2px solid #23485c;
+  border-radius:6px;
+  background:#fffdf2;
+  color:#111;
+  font-size:16px;
+  font-weight:bold;
   cursor:pointer;
   z-index:5;
-  box-shadow:none;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+
+.map-building:hover{
+  background:#f6c343;
+  border-color:#087f8c;
+  transform:translate(-50%,-50%) scale(1.08);
 }
 
 .map-building:hover{
@@ -411,12 +406,12 @@ const buildingNumbers = [
 
 const mapBuildingPositions = {
   "Building 4":  {left:"29%", top:"13%"},
-  "Building 7":  {left:"46%", top:"13%"},
+  "Building 7":  {left:"55%", top:"15%"},
   "Building 22": {left:"82%", top:"43%"},
-  "Building 63": {left:"8%", top:"83%"},
-  "Building 75": {left:"28%", top:"88%"},
-  "Building 76": {left:"36%", top:"88%"},
-  "Building 78": {left:"53%", top:"88%"}
+  "Building 63": {left:"8%", top:"87%"},
+  "Building 75": {left:"28%", top:"86%"},
+  "Building 76": {left:"35%", top:"86%"},
+  "Building 78": {left:"51%", top:"87%"}
 };
   const buildings = {
   "Building 3":{
@@ -622,12 +617,13 @@ function mapHtml(){
 
   const markers = Object.entries(mapBuildingPositions)
     .map(([building,position]) => `
-      <button
-        class="map-building"
-        data-building="${building}"
-        aria-label="${building}"
-        style="left:${position.left};top:${position.top};">
-      </button>
+     <button
+  class="map-building"
+  data-building="${building}"
+  aria-label="${building}"
+  style="left:${position.left};top:${position.top};">
+  ${building.replace("Building ","")}
+</button>
     `)
     .join("");
 
