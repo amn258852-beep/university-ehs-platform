@@ -759,6 +759,7 @@ function administration(){
     <section class="panel">
       <button onclick="showAddForm()">Add Laboratory</button>
       <button onclick="showEditForm()">Edit Laboratory</button>
+      <button onclick="showDeleteForm()">Delete Laboratory</button>
     </section>
 
     <section id="adminFormArea"></section>
@@ -934,7 +935,61 @@ function loadEditForm(){
     </button>
   `;
 }
+function showDeleteForm(){
 
+  const options = Object.keys(labs)
+    .map(name => `<option value="${name}">${name}</option>`)
+    .join("");
+
+  document.getElementById("adminFormArea").innerHTML = `
+    <section class="panel">
+      <h3>Delete Laboratory</h3>
+
+      <label>Select Laboratory</label>
+
+      <select id="deleteLabSelect">
+        <option value="">Select Laboratory</option>
+        ${options}
+      </select>
+
+      <button
+        class="danger-button"
+        onclick="deleteLaboratory()">
+        Delete Selected Laboratory
+      </button>
+    </section>
+  `;
+}
+
+function deleteLaboratory(){
+
+  const name =
+    document.getElementById("deleteLabSelect").value;
+
+  if(!name){
+    alert("Please select a laboratory.");
+    return;
+  }
+
+  const confirmed = confirm(
+    `Are you sure you want to delete ${name}?`
+  );
+
+  if(!confirmed){
+    return;
+  }
+
+  delete labs[name];
+
+  localStorage.setItem(
+    "ehsLaboratories",
+    JSON.stringify(labs)
+  );
+
+  alert("Laboratory deleted successfully.");
+
+  administration();
+}
 function saveEditedLaboratory(oldName){
 
   const newName =
