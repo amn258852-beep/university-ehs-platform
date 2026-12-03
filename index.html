@@ -1336,6 +1336,7 @@ function zoomCampusMap(amount){
   campusScale *= amount;
   campusScale = Math.max(0.6, Math.min(campusScale, 3));
   updateCampusMap();
+  limitCampusMapMovement();
 }
 
 function resetCampusMap(){
@@ -1343,6 +1344,46 @@ function resetCampusMap(){
   campusX = 0;
   campusY = 0;
   updateCampusMap();
+}
+
+function limitCampusMapMovement(){
+
+  const viewport =
+    document.getElementById("campusMapViewport");
+
+  const canvas =
+    document.getElementById("campusMapCanvas");
+
+  if(!viewport || !canvas) return;
+
+  const viewportWidth = viewport.clientWidth;
+  const viewportHeight = viewport.clientHeight;
+
+  const mapWidth = canvas.offsetWidth * campusScale;
+  const mapHeight = canvas.offsetHeight * campusScale;
+
+  const minimumX =
+    Math.min(0, viewportWidth - mapWidth);
+
+  const minimumY =
+    Math.min(0, viewportHeight - mapHeight);
+
+  campusX = Math.max(minimumX, Math.min(campusX, 0));
+  campusY = Math.max(minimumY, Math.min(campusY, 0));
+}
+
+function updateCampusMap(){
+
+  const canvas =
+    document.getElementById("campusMapCanvas");
+
+  if(!canvas) return;
+
+  limitCampusMapMovement();
+
+  canvas.style.transform =
+    `translate(${campusX}px, ${campusY}px)
+     scale(${campusScale})`;
 }
 
 function enableCampusMapDragging(){
@@ -1357,34 +1398,59 @@ function enableCampusMapDragging(){
   let startY = 0;
 
   viewport.onpointerdown = event => {
+
+    if(
+      event.target.closest(".map-building") ||
+      event.target.closest(".map-controls")
+    ){
+      return;
+    }
+
     dragging = true;
+
     startX = event.clientX - campusX;
     startY = event.clientY - campusY;
+
     viewport.classList.add("dragging");
+    viewport.setPointerCapture(event.pointerId);
+
+    event.preventDefault();
   };
 
   viewport.onpointermove = event => {
+
     if(!dragging) return;
 
     campusX = event.clientX - startX;
     campusY = event.clientY - startY;
 
     updateCampusMap();
+
+    event.preventDefault();
   };
 
-  viewport.onpointerup = () => {
+  viewport.onpointerup = event => {
+
     dragging = false;
     viewport.classList.remove("dragging");
+
+    if(viewport.hasPointerCapture(event.pointerId)){
+      viewport.releasePointerCapture(event.pointerId);
+    }
   };
 
-  viewport.onpointerleave = () => {
+  viewport.onpointercancel = () => {
     dragging = false;
     viewport.classList.remove("dragging");
   };
 
   viewport.onwheel = event => {
+
     event.preventDefault();
-    zoomCampusMap(event.deltaY < 0 ? 1.1 : 0.9);
+
+    zoomCampusMap(
+      event.deltaY < 0 ? 1.1 : 0.9
+    );
   };
 }
 function bindInteractions(){
