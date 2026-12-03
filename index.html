@@ -194,7 +194,7 @@ let labs = {
     college:"College of Chemicals and Materials",
     department:"Materials Science and Engineering",
     location:"Building 63",
-    status:"Incident Under Review",
+    status:"Requires Review",,
     hazards:"Machinery, noise, dust, heated materials",
     ppe:"Safety glasses, safety shoes, hearing protection",
     equipment:"First-aid kit, fire extinguisher, emergency stop system",
@@ -497,25 +497,25 @@ function laboratories(){
       <div class="lab-filters">
         <input id="labSearch" placeholder="Search laboratory">
 
-        <select id="buildingFilter">
-          <option value="">All Buildings</option>
-          <option>Science Building</option>
-          <option>Engineering Building</option>
-          <option>Research Complex</option>
-        </select>
+       <select id="buildingFilter">
+  <option value="">All Buildings</option>
+  ${buildingNumbers.map(building =>
+    `<option value="${building}">${building}</option>`
+  ).join("")}
+</select>
 
-        <select id="departmentFilter">
-          <option value="">All Departments</option>
-          <option>Chemistry Department</option>
-          <option>Biology Department</option>
-          <option>Materials Engineering Department</option>
-        </select>
+       <select id="departmentFilter">
+  <option value="">All Departments</option>
+  ${departments.map(department =>
+    `<option value="${department}">${department}</option>`
+  ).join("")}
+</select>
 
  <select id="statusFilter">
   <option value="">All Statuses</option>
-  <option>Normal</option>
-  <option>Requires Review</option>
-  <option>Closed</option>
+  <option value="Normal">Normal</option>
+  <option value="Requires Review">Requires Review</option>
+  <option value="Closed">Closed</option>
 </select>
       </div>
 
