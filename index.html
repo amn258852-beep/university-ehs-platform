@@ -374,6 +374,19 @@ const savedLabs = localStorage.getItem("ehsLaboratories");
 if(savedLabs){
   labs = JSON.parse(savedLabs);
 }
+  Object.values(labs).forEach(lab => {
+  if(
+    lab.status === "Incident Under Review" ||
+    lab.status === "Pending - Review"
+  ){
+    lab.status = "Requires Review";
+  }
+});
+
+localStorage.setItem(
+  "ehsLaboratories",
+  JSON.stringify(labs)
+);
 Object.values(labs).forEach(lab => {
   if(lab.status === "Incident Under Review"){
     lab.status = "Requires Review";
@@ -626,7 +639,19 @@ function showIncident(id){
   const incident = incidents.find(item => item.id === id);
 
   if(!incident) return;
+[
+  "mHazards",
+  "mPpe",
+  "mEquipment",
+  "mContact",
+  "mIncidents"
+].forEach(id => {
+  const element = document.getElementById(id);
 
+  if(element && element.closest(".detail-section")){
+    element.closest(".detail-section").style.display = "none";
+  }
+});
   document.getElementById("mName").textContent =
     `${incident.id} — ${incident.title}`;
 
@@ -652,6 +677,19 @@ function showIncident(id){
 }
 
 function openProfile(name,data){
+  [
+  "mHazards",
+  "mPpe",
+  "mEquipment",
+  "mContact",
+  "mIncidents"
+].forEach(id => {
+  const element = document.getElementById(id);
+
+  if(element && element.closest(".detail-section")){
+    element.closest(".detail-section").style.display = "block";
+  }
+});
   const related = incidents
     .filter(incident => incident.laboratory === name)
     .map(incident => `${incident.id} — ${incident.title}`)
