@@ -654,22 +654,13 @@ function mapPage(){
 }
 
 function showIncident(id){
-  const incident = incidents.find(item => item.id === id);
+
+  const incident = incidents.find(
+    item => item.id === id
+  );
 
   if(!incident) return;
-[
-  "mHazards",
-  "mPpe",
-  "mEquipment",
-  "mContact",
-  "mIncidents"
-].forEach(id => {
-  const element = document.getElementById(id);
 
-  if(element && element.closest(".detail-section")){
-    element.closest(".detail-section").style.display = "none";
-  }
-});
   document.getElementById("mName").textContent =
     `${incident.id} — ${incident.title}`;
 
@@ -677,26 +668,44 @@ function showIncident(id){
     `${incident.building} • ${incident.department} • ${incident.laboratory}`;
 
   document.getElementById("mHazards").textContent =
-  `Type of Incident: ${incident.type}`;
+    incident.type || "Not specified";
 
-document.getElementById("mPpe").textContent =
-  `Severity: ${incident.severity}`;
+  document.getElementById("mPpe").textContent =
+    incident.severity || "Not specified";
 
-document.getElementById("mEquipment").textContent =
-  `Date: ${incident.date}`;
+  document.getElementById("mEquipment").textContent =
+    incident.date || "Not specified";
 
-document.getElementById("mContact").textContent =
-  `Status: ${incident.status}`;
-
-document.getElementById("mIncidents").textContent =
-  incident.description;
+  document.getElementById("mContact").textContent =
+    incident.status || "Not specified";
 
   document.getElementById("mIncidents").textContent =
-    "This incident is linked to the selected location.";
+    incident.description || "No description available.";
+
+  const sections = document.querySelectorAll(
+    "#modal .detail-section"
+  );
+
+  if(sections.length >= 5){
+    sections[0].querySelector("h4").textContent =
+      "Incident Type";
+
+    sections[1].querySelector("h4").textContent =
+      "Severity";
+
+    sections[2].querySelector("h4").textContent =
+      "Date";
+
+    sections[3].querySelector("h4").textContent =
+      "Status";
+
+    sections[4].querySelector("h4").textContent =
+      "Description";
+  }
 
   document.getElementById("modal").style.display = "flex";
 }
-
+  
 function openProfile(name,data){
   [
   "mHazards",
