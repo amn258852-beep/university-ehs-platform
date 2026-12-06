@@ -177,13 +177,25 @@
   z-index:5;
   box-shadow:0 2px 6px rgba(0,0,0,.35);
 }
-
-.map-building:hover{
-  background:#f6c343;
-  border-color:#087f8c;
-  transform:translate(-50%,-50%) scale(1.08);
+.map-building.normal{
+  background:#1f9d55;
+  color:white;
 }
 
+.map-building.requires-review{
+  background:#f0a202;
+  color:white;
+}
+
+.map-building.high-risk{
+  background:#d62828;
+  color:white;
+}
+
+.map-building.no-data{
+  background:#7b8794;
+  color:white;
+}
 
 .map-controls{
   position:absolute;
@@ -687,26 +699,47 @@ ${incidentRegisterHtml()}
 }
 function getBuildingRiskStatus(buildingName){
 
+  const buildingLabs = Object.values(labs).filter(
+    lab => lab.location === buildingName
+  );
+
   const activeIncident = incidents.some(incident =>
     incident.building === buildingName &&
     incident.status !== "Closed"
   );
 
+  const incidentUnderReview = incidents.some(incident =>
+    incident.building === buildingName &&
+    incident.status === "Incident Under Review"
+  );
+
+  const requiresReview = buildingLabs.some(
+    lab => lab.status === "Requires Review"
+  );
+
+  const hasNoData =
+    buildingLabs.length === 0 &&
+    !incidents.some(incident => incident.building === buildingName);
+
+  if(incidentUnderReview){
+    return "requires-review";
+  }
+
   if(activeIncident){
     return "high-risk";
   }
-
-  const requiresReview = Object.values(labs).some(lab =>
-    lab.location === buildingName &&
-    lab.status === "Requires Review"
-  );
 
   if(requiresReview){
     return "requires-review";
   }
 
+  if(hasNoData){
+    return "no-data";
+  }
+
   return "normal";
 }
+  
 function mapHtml(){
 
   const markers = Object.entries(mapBuildingPositions)
@@ -746,7 +779,38 @@ return `
         <option value="high-risk">Active Incident</option>
       </select>
     </div>
+<div class="map-filter-bar">
+  <input
+    id="mapSearch"
+    type="search"
+    placeholder="Search by building, department, or laboratory"
+    oninput="filterCampusMap()">
 
+  <select id="mapStatusFilter" onchange="filterCampusMap()">
+    <option value="">All statuses</option>
+    <option value="normal">Normal</option>
+    <option value="requires-review">Requires Review</option>
+    <option value="high-risk">Active Incident</option>
+    <option value="no-data">No Data</option>
+  </select>
+</div>
+.map-filter-bar{
+  display:flex;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.map-filter-bar input,
+.map-filter-bar select{
+  padding:10px;
+  border:1px solid #cbd5d8;
+  border-radius:6px;
+  font-size:13px;
+}
+
+.map-filter-bar input{
+  flex:1;
+}
     <div class="campus-map-viewport" id="campusMapViewport">
 
       <div class="map-controls">
@@ -1650,6 +1714,61 @@ function enableCampusMapDragging(){
           ? "block"
           : "none";
     });
+}
+  function filterCampusMap(){
+
+  const searchBox = document.getElementById("mapSearch");
+  const statusBox = document.getElementById("mapStatusFilter");
+
+  if(!searchBox || !statusBox) return;
+
+  const search = searchBox.value.trim().toLowerCase();
+  const selectedStatus = statusBox.value;
+
+  document.querySelectorAll(".map-building").forEach(marker => {
+
+    const buildingName = marker.dataset.building;
+    const building = buildings[buildingName];
+
+    const buildingLabs = Object.entries(labs).filter(
+      ([, lab]) => lab.location === buildingName
+    );
+
+    const buildingIncidents = incidents.filter(
+      incident => incident.building === buildingName
+    );
+
+    const searchableText = [
+      buildingName,
+      ...(building?.departments || []),
+      ...buildingLabs.flatMap(([labName, lab]) => [
+        labName,
+        lab.department
+      ]),
+      ...buildingIncidents.flatMap(incident => [
+        incident.id,
+        incident.title,
+        incident.type,
+        incident.department,
+        incident.laboratory
+      ])
+    ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+    const riskStatus = getBuildingRiskStatus(buildingName);
+
+    const matchesSearch =
+      search === "" || searchableText.includes(search);
+
+    const matchesStatus =
+      selectedStatus === "" ||
+      riskStatus === selectedStatus;
+
+    marker.style.display =
+      matchesSearch && matchesStatus ? "block" : "none";
+  });
 }
 function bindInteractions(){
   document.querySelectorAll("[data-lab]").forEach(item => {
