@@ -6,6 +6,84 @@
 <title>University EHS Platform</title>
 
 <style>
+  .map-filter-bar{
+  display:flex;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.map-filter-bar input,
+.map-filter-bar select{
+  padding:10px;
+  border:1px solid #cbd5d8;
+  border-radius:6px;
+  font-size:13px;
+}
+
+.map-filter-bar input{
+  flex:1;
+}
+  .map-building.normal{
+  background:#1f9d55;
+  color:white;
+}
+
+.map-building.requires-review{
+  background:#f0a202;
+  color:white;
+}
+
+.map-building.high-risk{
+  background:#d62828;
+  color:white;
+}
+ .map-legend{
+  display:flex;
+  gap:18px;
+  margin-top:10px;
+  font-size:12px;
+  color:#607d8b;
+}
+
+.legend-color{
+  display:inline-block;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  margin-right:4px;
+}
+
+.normal-color{
+  background:#1f9d55;
+}
+
+.review-color{
+  background:#f0a202;
+}
+
+.risk-color{
+  background:#d62828;
+}
+
+.legend-color{
+  display:inline-block;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  margin-right:4px;
+}
+
+.normal-color{
+  background:#1f9d55;
+}
+
+.review-color{
+  background:#f0a202;
+}
+
+.risk-color{
+  background:#d62828;
+}
   .campus-map-viewport{
   width:100%;
   height:520px;
@@ -47,8 +125,8 @@
 
 
 .map-building:hover{
-  background:#f59e0b;
-  transform:translate(-50%,-50%) scale(1.2);
+  border-color:#23485c;
+  transform:translate(-50%,-50%) scale(1.08);
 }
 
 .campus-map-viewport{
@@ -106,11 +184,6 @@
   transform:translate(-50%,-50%) scale(1.08);
 }
 
-.map-building:hover{
-  background:rgba(0,128,140,.18);
-  border:2px solid #087f8c;
-  border-radius:8px;
-}
 
 .map-controls{
   position:absolute;
@@ -612,22 +685,68 @@ ${incidentRegisterHtml()}
   bindInteractions();
   enableCampusMapDragging();
 }
+function getBuildingRiskStatus(buildingName){
 
+  const activeIncident = incidents.some(incident =>
+    incident.building === buildingName &&
+    incident.status !== "Closed"
+  );
+
+  if(activeIncident){
+    return "high-risk";
+  }
+
+  const requiresReview = Object.values(labs).some(lab =>
+    lab.location === buildingName &&
+    lab.status === "Requires Review"
+  );
+
+  if(requiresReview){
+    return "requires-review";
+  }
+
+  return "normal";
+}
 function mapHtml(){
 
   const markers = Object.entries(mapBuildingPositions)
-    .map(([building,position]) => `
-     <button
-  class="map-building"
-  data-building="${building}"
-  aria-label="${building}"
-  style="left:${position.left};top:${position.top};">
-  ${building.replace("Building ","")}
-</button>
-    `)
+    .map(([building,position]) => {
+
+      const riskStatus =
+        getBuildingRiskStatus(building);
+
+      return `
+        <button
+          class="map-building ${riskStatus}"
+          data-building="${building}"
+          aria-label="${building}"
+          title="${building} — ${riskStatus}"
+          style="left:${position.left};top:${position.top};">
+          ${building.replace("Building ","")}
+        </button>
+      `;
+    })
     .join("");
 
-  return `
+return `
+    <div class="map-filter-bar">
+      <input
+        id="mapSearch"
+        type="search"
+        placeholder="Search building, department, or laboratory"
+        oninput="filterCampusMap()">
+
+      <select
+        id="mapStatusFilter"
+        onchange="filterCampusMap()">
+
+        <option value="">All Statuses</option>
+        <option value="normal">Normal</option>
+        <option value="requires-review">Requires Review</option>
+        <option value="high-risk">Active Incident</option>
+      </select>
+    </div>
+
     <div class="campus-map-viewport" id="campusMapViewport">
 
       <div class="map-controls">
@@ -646,9 +765,25 @@ function mapHtml(){
       </div>
 
     </div>
+
+    <div class="map-legend">
+      <span>
+        <span class="legend-color normal-color"></span>
+        Normal
+      </span>
+
+      <span>
+        <span class="legend-color review-color"></span>
+        Requires Review
+      </span>
+
+      <span>
+        <span class="legend-color risk-color"></span>
+        Active Incident
+      </span>
+    </div>
   `;
 }
-
 function labRows(){
   return Object.entries(labs).map(([name,lab]) => `
     <div class="lab-row" data-lab="${name}">
@@ -1452,6 +1587,69 @@ function enableCampusMapDragging(){
       event.deltaY < 0 ? 1.1 : 0.9
     );
   };
+}
+  function filterCampusMap(){
+
+  const searchBox =
+    document.getElementById("mapSearch");
+
+  const statusBox =
+    document.getElementById("mapStatusFilter");
+
+  if(!searchBox || !statusBox) return;
+
+  const search =
+    searchBox.value.toLowerCase().trim();
+
+  const selectedStatus =
+    statusBox.value;
+
+  document.querySelectorAll(".map-building")
+    .forEach(marker => {
+
+      const buildingName =
+        marker.dataset.building;
+
+      const building =
+        buildings[buildingName];
+
+      const buildingLabs =
+        Object.entries(labs).filter(
+          ([,lab]) => lab.location === buildingName
+        );
+
+      const buildingIncidents =
+        incidents.filter(
+          incident => incident.building === buildingName
+        );
+
+      const searchableText = `
+        ${buildingName}
+        ${building?.departments?.join(" ") || ""}
+        ${buildingLabs.map(([name,lab]) =>
+          `${name} ${lab.department}`
+        ).join(" ")}
+        ${buildingIncidents.map(incident =>
+          `${incident.id} ${incident.title} ${incident.type || ""}`
+        ).join(" ")}
+      `.toLowerCase();
+
+      const riskStatus =
+        getBuildingRiskStatus(buildingName);
+
+      const matchesSearch =
+        !search ||
+        searchableText.includes(search);
+
+      const matchesStatus =
+        !selectedStatus ||
+        riskStatus === selectedStatus;
+
+      marker.style.display =
+        matchesSearch && matchesStatus
+          ? "block"
+          : "none";
+    });
 }
 function bindInteractions(){
   document.querySelectorAll("[data-lab]").forEach(item => {
