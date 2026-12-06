@@ -763,23 +763,6 @@ function mapHtml(){
 
 return `
     <div class="map-filter-bar">
-      <input
-        id="mapSearch"
-        type="search"
-        placeholder="Search building, department, or laboratory"
-        oninput="filterCampusMap()">
-
-      <select
-        id="mapStatusFilter"
-        onchange="filterCampusMap()">
-
-        <option value="">All Statuses</option>
-        <option value="normal">Normal</option>
-        <option value="requires-review">Requires Review</option>
-        <option value="high-risk">Active Incident</option>
-      </select>
-    </div>
-<div class="map-filter-bar">
   <input
     id="mapSearch"
     type="search"
@@ -1652,70 +1635,7 @@ function enableCampusMapDragging(){
     );
   };
 }
-  function filterCampusMap(){
-
-  const searchBox =
-    document.getElementById("mapSearch");
-
-  const statusBox =
-    document.getElementById("mapStatusFilter");
-
-  if(!searchBox || !statusBox) return;
-
-  const search =
-    searchBox.value.toLowerCase().trim();
-
-  const selectedStatus =
-    statusBox.value;
-
-  document.querySelectorAll(".map-building")
-    .forEach(marker => {
-
-      const buildingName =
-        marker.dataset.building;
-
-      const building =
-        buildings[buildingName];
-
-      const buildingLabs =
-        Object.entries(labs).filter(
-          ([,lab]) => lab.location === buildingName
-        );
-
-      const buildingIncidents =
-        incidents.filter(
-          incident => incident.building === buildingName
-        );
-
-      const searchableText = `
-        ${buildingName}
-        ${building?.departments?.join(" ") || ""}
-        ${buildingLabs.map(([name,lab]) =>
-          `${name} ${lab.department}`
-        ).join(" ")}
-        ${buildingIncidents.map(incident =>
-          `${incident.id} ${incident.title} ${incident.type || ""}`
-        ).join(" ")}
-      `.toLowerCase();
-
-      const riskStatus =
-        getBuildingRiskStatus(buildingName);
-
-      const matchesSearch =
-        !search ||
-        searchableText.includes(search);
-
-      const matchesStatus =
-        !selectedStatus ||
-        riskStatus === selectedStatus;
-
-      marker.style.display =
-        matchesSearch && matchesStatus
-          ? "block"
-          : "none";
-    });
-}
-  function filterCampusMap(){
+function filterCampusMap(){
 
   const searchBox = document.getElementById("mapSearch");
   const statusBox = document.getElementById("mapStatusFilter");
@@ -1728,6 +1648,9 @@ function enableCampusMapDragging(){
   document.querySelectorAll(".map-building").forEach(marker => {
 
     const buildingName = marker.dataset.building;
+    const buildingNumber =
+      buildingName.replace("Building ", "").trim();
+
     const building = buildings[buildingName];
 
     const buildingLabs = Object.entries(labs).filter(
@@ -1738,36 +1661,55 @@ function enableCampusMapDragging(){
       incident => incident.building === buildingName
     );
 
-    const searchableText = [
-      buildingName,
-      ...(building?.departments || []),
-      ...buildingLabs.flatMap(([labName, lab]) => [
-        labName,
-        lab.department
-      ]),
-      ...buildingIncidents.flatMap(incident => [
-        incident.id,
-        incident.title,
-        incident.type,
-        incident.department,
-        incident.laboratory
-      ])
-    ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
+    let matchesSearch = true;
 
-    const riskStatus = getBuildingRiskStatus(buildingName);
+    if(search !== ""){
 
-    const matchesSearch =
-      search === "" || searchableText.includes(search);
+      const isNumberSearch = /^[0-9]+$/.test(search);
+
+      if(isNumberSearch){
+
+        // Exact building-number search
+        matchesSearch =
+          buildingNumber === search;
+
+      }else{
+
+        const searchableText = [
+          buildingName,
+          ...(building?.departments || []),
+          ...buildingLabs.flatMap(([labName, lab]) => [
+            labName,
+            lab.department
+          ]),
+          ...buildingIncidents.flatMap(incident => [
+            incident.id,
+            incident.title,
+            incident.type,
+            incident.department,
+            incident.laboratory
+          ])
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+        matchesSearch =
+          searchableText.includes(search);
+      }
+    }
+
+    const riskStatus =
+      getBuildingRiskStatus(buildingName);
 
     const matchesStatus =
       selectedStatus === "" ||
       riskStatus === selectedStatus;
 
     marker.style.display =
-      matchesSearch && matchesStatus ? "block" : "none";
+      matchesSearch && matchesStatus
+        ? "block"
+        : "none";
   });
 }
 function bindInteractions(){
