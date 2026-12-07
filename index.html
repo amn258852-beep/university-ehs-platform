@@ -6,6 +6,70 @@
 <title>University EHS Platform</title>
 
 <style>
+  .heat-layer{
+  display:none;
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.campus-map-viewport.heat-mode .heat-layer{
+  display:block;
+}
+
+.heat-spot{
+  position:absolute;
+  width:280px;
+  height:280px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  filter:blur(35px);
+  opacity:.58;
+  mix-blend-mode:multiply;
+}
+
+.heat-spot.high-risk{
+  background:radial-gradient(
+    circle,
+    rgba(220,30,45,.95) 0%,
+    rgba(245,90,45,.72) 32%,
+    rgba(255,190,40,.35) 58%,
+    transparent 75%
+  );
+}
+
+.heat-spot.requires-review{
+  background:radial-gradient(
+    circle,
+    rgba(255,180,0,.9) 0%,
+    rgba(255,220,40,.65) 35%,
+    rgba(150,210,70,.25) 65%,
+    transparent 78%
+  );
+}
+
+.heat-spot.normal{
+  background:radial-gradient(
+    circle,
+    rgba(110,205,80,.42) 0%,
+    rgba(150,220,100,.24) 45%,
+    transparent 75%
+  );
+}
+
+.campus-map-viewport.heat-mode .map-building{
+  background:rgba(255,255,255,.35);
+  color:#111;
+  border:2px solid rgba(20,40,50,.65);
+  box-shadow:none;
+}
+
+.campus-map-viewport.heat-mode .map-building.no-data{
+  background:#c7cbd0;
+  opacity:.8;
+}
   .map-mode-bar{
   display:flex;
   gap:8px;
@@ -815,7 +879,24 @@ function mapHtml(){
 
       const riskStatus =
         getBuildingRiskStatus(building);
+const heatSpots = Object.entries(mapBuildingPositions)
+  .map(([building, position]) => {
 
+    const riskStatus = getBuildingRiskStatus(building);
+
+    if(riskStatus === "no-data"){
+      return "";
+    }
+
+    return `
+      <div
+        class="heat-spot ${riskStatus}"
+        style="left:${position.left};top:${position.top};"
+        aria-hidden="true">
+      </div>
+    `;
+  })
+  .join("");
       return `
         <button
           class="map-building ${riskStatus}"
@@ -863,12 +944,16 @@ return `
       </div>
 
       <div class="campus-map-canvas" id="campusMapCanvas">
-        <img
-          src="./kfupm-campus-map.png"
-          alt="KFUPM campus map"
-          class="campus-map-image">
+       <img
+  src="./kfupm-campus-map.png"
+  alt="KFUPM campus map"
+  class="campus-map-image">
 
-        ${markers}
+<div class="heat-layer">
+  ${heatSpots}
+</div>
+
+${markers}
       </div>
 
     </div>
