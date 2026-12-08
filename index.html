@@ -875,28 +875,11 @@ function getBuildingRiskStatus(buildingName){
 function mapHtml(){
 
   const markers = Object.entries(mapBuildingPositions)
-    .map(([building,position]) => {
+    .map(([building, position]) => {
 
       const riskStatus =
         getBuildingRiskStatus(building);
-const heatSpots = Object.entries(mapBuildingPositions)
-  .map(([building, position]) => {
 
-    const riskStatus = getBuildingRiskStatus(building);
-
-    if(riskStatus === "no-data"){
-      return "";
-    }
-
-    return `
-      <div
-        class="heat-spot ${riskStatus}"
-        style="left:${position.left};top:${position.top};"
-        aria-hidden="true">
-      </div>
-    `;
-  })
-  .join("");
       return `
         <button
           class="map-building ${riskStatus}"
@@ -910,32 +893,63 @@ const heatSpots = Object.entries(mapBuildingPositions)
     })
     .join("");
 
-return `
+  const heatSpots = Object.entries(mapBuildingPositions)
+    .map(([building, position]) => {
+
+      const riskStatus =
+        getBuildingRiskStatus(building);
+
+      if(riskStatus === "no-data"){
+        return "";
+      }
+
+      return `
+        <div
+          class="heat-spot ${riskStatus}"
+          style="left:${position.left};top:${position.top};"
+          aria-hidden="true">
+        </div>
+      `;
+    })
+    .join("");
+
+  return `
     <div class="map-filter-bar">
-  <input
-    id="mapSearch"
-    type="search"
-    placeholder="Search by building, department, or laboratory"
-    oninput="filterCampusMap()">
+      <input
+        id="mapSearch"
+        type="search"
+        placeholder="Search by building, department, or laboratory"
+        oninput="filterCampusMap()">
 
-  <select id="mapStatusFilter" onchange="filterCampusMap()">
-    <option value="">All statuses</option>
-    <option value="normal">Normal</option>
-    <option value="requires-review">Requires Review</option>
-    <option value="high-risk">Active Incident</option>
-    <option value="no-data">No Data</option>
-  </select>
-</div>
-<div class="map-mode-bar">
-  <button class="map-mode-button active" onclick="setMapMode('normal', this)">
-    Normal Map
-  </button>
+      <select
+        id="mapStatusFilter"
+        onchange="filterCampusMap()">
 
-  <button class="map-mode-button" onclick="setMapMode('heat', this)">
-    Safety Heat Map
-  </button>
-</div>
-    <div class="campus-map-viewport" id="campusMapViewport">
+        <option value="">All statuses</option>
+        <option value="normal">Normal</option>
+        <option value="requires-review">Requires Review</option>
+        <option value="high-risk">Active Incident</option>
+        <option value="no-data">No Data</option>
+      </select>
+    </div>
+
+    <div class="map-mode-bar">
+      <button
+        class="map-mode-button active"
+        onclick="setMapMode('normal', this)">
+        Normal Map
+      </button>
+
+      <button
+        class="map-mode-button"
+        onclick="setMapMode('heat', this)">
+        Safety Heat Map
+      </button>
+    </div>
+
+    <div
+      class="campus-map-viewport"
+      id="campusMapViewport">
 
       <div class="map-controls">
         <button onclick="zoomCampusMap(1.2)">+</button>
@@ -943,42 +957,45 @@ return `
         <button onclick="resetCampusMap()">⟳</button>
       </div>
 
-      <div class="campus-map-canvas" id="campusMapCanvas">
-       <img
-  src="./kfupm-campus-map.png"
-  alt="KFUPM campus map"
-  class="campus-map-image">
+      <div
+        class="campus-map-canvas"
+        id="campusMapCanvas">
 
-<div class="heat-layer">
-  ${heatSpots}
-</div>
+        <img
+          src="./kfupm-campus-map.png"
+          alt="KFUPM campus map"
+          class="campus-map-image">
 
-${markers}
+        <div class="heat-layer">
+          ${heatSpots}
+        </div>
+
+        ${markers}
+
       </div>
-
     </div>
 
-   <div class="map-legend">
-  <span>
-    <span class="legend-color normal-color"></span>
-    Normal
-  </span>
+    <div class="map-legend">
+      <span>
+        <span class="legend-color normal-color"></span>
+        Normal
+      </span>
 
-  <span>
-    <span class="legend-color review-color"></span>
-    Requires Review
-  </span>
+      <span>
+        <span class="legend-color review-color"></span>
+        Requires Review
+      </span>
 
-  <span>
-    <span class="legend-color risk-color"></span>
-    Active Incident
-  </span>
+      <span>
+        <span class="legend-color risk-color"></span>
+        Active Incident
+      </span>
 
-  <span>
-    <span class="legend-color no-data-color"></span>
-    No Data
-  </span>
-</div>
+      <span>
+        <span class="legend-color no-data-color"></span>
+        No Data
+      </span>
+    </div>
   `;
 }
 function labRows(){
