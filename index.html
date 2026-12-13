@@ -462,15 +462,44 @@ main{flex:1;padding:30px;max-width:1500px}
 <div class="layout">
 <aside>
   <h3>Navigation</h3>
-  <nav>
-    <a href="#" class="active" data-section="Dashboard">Dashboard</a>
-    <a href="#" data-section="Digital Map">Digital Map</a>
-    <a href="#" data-section="Laboratories">Laboratories</a>
-    <a href="#" data-section="Documents">Documents</a>
-    <a href="#" data-section="Contacts">Contacts</a>
-    <a href="#" data-section="EHS Assistant">EHS Assistant</a>
-    <a href="#" data-section="Administration">Administration</a>
-  </nav>
+ <nav>
+  <a href="#" class="active" data-section="Dashboard">Dashboard</a>
+  <a href="#" data-section="Digital Map">Digital Map</a>
+  <a href="#" data-section="Laboratories">Laboratories</a>
+
+  <a href="#" data-section="Safety Performance">
+    Safety Performance
+  </a>
+
+  <a href="#" data-section="Safety Recognition">
+    Safety Recognition
+  </a>
+
+  <a href="#" data-section="Document Control">
+    Document Control
+  </a>
+
+  <a href="#" data-section="Emergency Simulator">
+    Emergency Simulator
+  </a>
+
+  <a href="#" data-section="EHS Reports">
+    EHS Reports
+  </a>
+
+  <a href="#" data-section="Data Quality">
+    Data Quality
+  </a>
+
+  <a href="#" data-section="Early Warnings">
+    Early Warnings
+  </a>
+
+  <a href="#" data-section="Documents">Documents</a>
+  <a href="#" data-section="Contacts">Contacts</a>
+  <a href="#" data-section="EHS Assistant">EHS Assistant</a>
+  <a href="#" data-section="Administration">Administration</a>
+</nav>
 </aside>
 
 <main id="main"></main>
@@ -1620,7 +1649,409 @@ function saveEditedLaboratory(oldName){
 }
   
   
+function safetyPerformance(){
+  setActiveNavigation("Safety Performance");
 
+  simplePage(
+    "Safety Performance",
+    "Review safety performance across departments and laboratories.",
+    `
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-label">University Safety Score</div>
+          <div class="card-number">--</div>
+          <div class="card-note">Score will be calculated from EHS data</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Highest Priority Area</div>
+          <div class="card-number">--</div>
+          <div class="card-note">Requires more information</div>
+        </div>
+      </div>
+
+      <h3>Safety Maturity by Department</h3>
+      <p>Department performance will be displayed here.</p>
+    `
+  );
+}
+
+function safetyRecognition(){
+  setActiveNavigation("Safety Recognition");
+
+  simplePage(
+    "Safety Recognition",
+    "Recognize positive safety practices and improvements.",
+    `
+      <button onclick="showRecognitionForm()">
+        Add Positive Safety Recognition
+      </button>
+
+      <div id="recognitionResults">
+        <p>No positive safety recognitions have been recorded yet.</p>
+      </div>
+    `
+  );
+}
+
+function documentControl(){
+  setActiveNavigation("Document Control");
+
+  simplePage(
+    "Document Control",
+    "Monitor EHS documents, versions, and review dates.",
+    `
+      <div class="card">
+        <div class="card-label">Documents Requiring Review</div>
+        <div class="card-number">--</div>
+        <div class="card-note">Document review status will appear here</div>
+      </div>
+
+      <h3>Document Status</h3>
+      <p>Current, expiring, expired, and missing documents will be shown here.</p>
+    `
+  );
+}
+
+function emergencySimulator(){
+  setActiveNavigation("Emergency Simulator");
+
+  simplePage(
+    "Emergency Scenario Simulator",
+    "Practice emergency response using controlled scenarios.",
+    `
+      <label for="scenarioSelect">Choose a scenario:</label>
+
+      <select id="scenarioSelect" onchange="loadEmergencyScenario()">
+        <option value="">Select scenario</option>
+        <option value="chemical-spill">Chemical Spill</option>
+        <option value="fire">Laboratory Fire</option>
+        <option value="gas-leak">Gas Leak</option>
+        <option value="electrical">Electrical Incident</option>
+        <option value="exposure">Laboratory Exposure</option>
+      </select>
+
+      <div id="scenarioResult">
+        <p>Select a scenario to begin.</p>
+      </div>
+    `
+  );
+}
+
+function ehsReports(){
+  setActiveNavigation("EHS Reports");
+
+  simplePage(
+    "EHS Reports",
+    "Generate and review EHS performance reports.",
+    `
+      <button onclick="generateMonthlyReport()">
+        Generate Monthly Report
+      </button>
+
+      <div id="reportResult">
+        <p>No report has been generated yet.</p>
+      </div>
+    `
+  );
+}
+
+function dataQuality(){
+
+  setActiveNavigation("Data Quality");
+
+  const issues = [];
+
+  Object.entries(labs).forEach(([name, lab]) => {
+
+    if(!lab.department){
+      issues.push(`${name} is missing a department.`);
+    }
+
+    if(!lab.location){
+      issues.push(`${name} is missing a building.`);
+    }
+
+    if(!lab.contact){
+      issues.push(`${name} is missing a responsible contact.`);
+    }
+
+    if(!lab.status){
+      issues.push(`${name} is missing a status.`);
+    }
+  });
+
+  incidents.forEach(incident => {
+
+    if(!incident.date){
+      issues.push(`${incident.id} is missing an incident date.`);
+    }
+
+    if(!incident.severity){
+      issues.push(`${incident.id} is missing a severity.`);
+    }
+
+    if(!incident.building){
+      issues.push(`${incident.id} is missing a building.`);
+    }
+
+    if(!incident.status){
+      issues.push(`${incident.id} is missing a status.`);
+    }
+  });
+
+  simplePage(
+    "Safety Data Quality",
+    "Identify missing, incomplete, or inconsistent EHS information.",
+    `
+      <div class="card warning">
+        <div class="card-label">Data Quality Issues</div>
+        <div class="card-number">${issues.length}</div>
+        <div class="card-note">
+          Missing or incomplete records
+        </div>
+      </div>
+
+      <h3>Issues Found</h3>
+
+      ${
+        issues.length
+          ? `<ul>${issues.map(issue => `<li>${issue}</li>`).join("")}</ul>`
+          : `<p>All current records appear complete.</p>`
+      }
+    `
+  );
+}
+function earlyWarnings(){
+
+  setActiveNavigation("Early Warnings");
+
+  const warnings = [];
+
+  incidents
+    .filter(incident => incident.status !== "Closed")
+    .forEach(incident => {
+      warnings.push({
+        level:"High Priority",
+        text:`${incident.id} remains open in ${incident.building}.`
+      });
+    });
+
+  Object.entries(labs).forEach(([name, lab]) => {
+
+    if(lab.status === "Requires Review"){
+      warnings.push({
+        level:"Review Required",
+        text:`${name} requires EHS review.`
+      });
+    }
+
+    if(!lab.contact){
+      warnings.push({
+        level:"Data Issue",
+        text:`${name} does not have a responsible contact.`
+      });
+    }
+  });
+
+  simplePage(
+    "EHS Early Warnings",
+    "Identify developing safety risks before they become serious incidents.",
+    `
+      <div class="card danger">
+        <div class="card-label">Priority Warnings</div>
+        <div class="card-number">${warnings.length}</div>
+        <div class="card-note">
+          Items requiring attention
+        </div>
+      </div>
+
+      <h3>Current Warnings</h3>
+
+      ${
+        warnings.length
+          ? warnings.map(warning => `
+              <div class="incident-row">
+                <div>
+                  <strong>${warning.level}</strong>
+                  <p>${warning.text}</p>
+                </div>
+              </div>
+            `).join("")
+          : `<p>No current warnings.</p>`
+      }
+    `
+  );
+}
+function showRecognitionForm(){
+
+  const results =
+    document.getElementById("recognitionResults");
+
+  if(!results) return;
+
+  results.innerHTML = `
+    <h3>Add Positive Safety Recognition</h3>
+
+    <input id="recognitionDepartment"
+      placeholder="Department">
+
+    <input id="recognitionLocation"
+      placeholder="Building or laboratory">
+
+    <textarea id="recognitionDescription"
+      placeholder="Describe the positive safety practice"></textarea>
+
+    <button onclick="saveRecognition()">
+      Save Recognition
+    </button>
+  `;
+}
+
+function saveRecognition(){
+
+  const department =
+    document.getElementById("recognitionDepartment").value.trim();
+
+  const location =
+    document.getElementById("recognitionLocation").value.trim();
+
+  const description =
+    document.getElementById("recognitionDescription").value.trim();
+
+  if(!department || !location || !description){
+    alert("Please complete all fields.");
+    return;
+  }
+
+  const recognitions =
+    JSON.parse(
+      localStorage.getItem("ehsRecognitions") || "[]"
+    );
+
+  recognitions.push({
+    department,
+    location,
+    description,
+    date:new Date().toISOString().split("T")[0]
+  });
+
+  localStorage.setItem(
+    "ehsRecognitions",
+    JSON.stringify(recognitions)
+  );
+
+  alert("Safety recognition saved.");
+  safetyRecognition();
+}
+
+function loadEmergencyScenario(){
+
+  const scenario =
+    document.getElementById("scenarioSelect").value;
+
+  const result =
+    document.getElementById("scenarioResult");
+
+  if(!result || !scenario) return;
+
+  const scenarios = {
+    "chemical-spill": `
+      <h3>Chemical Spill</h3>
+      <ol>
+        <li>Keep people away from the affected area.</li>
+        <li>Alert nearby personnel.</li>
+        <li>Check the chemical label or Safety Data Sheet.</li>
+        <li>Contact EHS if the spill is unsafe or unknown.</li>
+        <li>Do not clean the spill unless trained and authorized.</li>
+      </ol>
+    `,
+
+    "fire": `
+      <h3>Laboratory Fire</h3>
+      <ol>
+        <li>Activate the alarm.</li>
+        <li>Evacuate the area.</li>
+        <li>Call emergency services.</li>
+        <li>Do not re-enter until authorized.</li>
+      </ol>
+    `,
+
+    "gas-leak": `
+      <h3>Gas Leak</h3>
+      <ol>
+        <li>Do not operate electrical switches.</li>
+        <li>Evacuate the area.</li>
+        <li>Close the gas supply only if safe.</li>
+        <li>Contact emergency response and EHS.</li>
+      </ol>
+    `,
+
+    "electrical": `
+      <h3>Electrical Incident</h3>
+      <ol>
+        <li>Keep people away from the equipment.</li>
+        <li>Do not touch an injured person until power is isolated.</li>
+        <li>Contact emergency response.</li>
+        <li>Report the incident to EHS.</li>
+      </ol>
+    `,
+
+    "exposure": `
+      <h3>Laboratory Exposure</h3>
+      <ol>
+        <li>Use the emergency shower or eyewash if applicable.</li>
+        <li>Remove contaminated clothing if safe.</li>
+        <li>Seek medical attention.</li>
+        <li>Report the exposure to EHS.</li>
+      </ol>
+    `
+  };
+
+  result.innerHTML =
+    scenarios[scenario] || "<p>Scenario not available.</p>";
+}
+
+function generateMonthlyReport(){
+
+  const openIncidents =
+    incidents.filter(
+      incident => incident.status !== "Closed"
+    ).length;
+
+  const reviewLaboratories =
+    Object.values(labs).filter(
+      lab => lab.status === "Requires Review"
+    ).length;
+
+  const totalLaboratories =
+    Object.keys(labs).length;
+
+  const report =
+    document.getElementById("reportResult");
+
+  if(!report) return;
+
+  report.innerHTML = `
+    <h3>Monthly EHS Summary</h3>
+
+    <p><strong>Total laboratories:</strong>
+      ${totalLaboratories}
+    </p>
+
+    <p><strong>Open incidents:</strong>
+      ${openIncidents}
+    </p>
+
+    <p><strong>Laboratories requiring review:</strong>
+      ${reviewLaboratories}
+    </p>
+
+    <p><strong>Generated on:</strong>
+      ${new Date().toLocaleDateString()}
+    </p>
+  `;
+}
 function simplePage(title,description,content){
   main.innerHTML = `
     <section class="welcome">
@@ -1932,7 +2363,33 @@ document.querySelectorAll("nav a").forEach(link => {
     if(section === "Dashboard") dashboard();
     if(section === "Digital Map") mapPage();
     if(section === "Laboratories") laboratories();
+if(section === "Safety Performance"){
+  safetyPerformance();
+}
 
+if(section === "Safety Recognition"){
+  safetyRecognition();
+}
+
+if(section === "Document Control"){
+  documentControl();
+}
+
+if(section === "Emergency Simulator"){
+  emergencySimulator();
+}
+
+if(section === "EHS Reports"){
+  ehsReports();
+}
+
+if(section === "Data Quality"){
+  dataQuality();
+}
+
+if(section === "Early Warnings"){
+  earlyWarnings();
+}
     if(section === "Documents"){
       simplePage(
         "EHS Documents",
